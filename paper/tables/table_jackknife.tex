@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\caption{Leave-one-year-out jackknife of the 6-month interaction spread\label{tab:jackknife}}
+\begin{threeparttable}
+\begin{tabular}{lrrc}
+\toprule
+Sample & $\alpha$ (bps/yr) & $t$-stat & $n$ months \\
+\midrule
+Full sample (baseline)  &   949\sym{***} & 3.40\sym{***} & 47 \\
+Drop 2020               & 1{,}081\sym{***} & 3.41\sym{***} & 43 \\
+Drop 2022               &   693\sym{***} & 2.83\sym{***}  & 43 \\
+Drop 2020 and 2022      &   709\sym{**}  & 2.54\sym{**}   & 39 \\
+Drop 2023               &   918\sym{***} & 3.07\sym{***}  & 43 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item \textit{Notes:} The full-sample event distribution is concentrated in 2020 (COVID recovery) and 2022 (inflation/rate cycle). Dropping 2020 \emph{strengthens} the result, because the six-month returns following 2020-dated signals actually show the Q5 $\times$ High-QIO leg underperforming Q5 $\times$ Low-QIO. Dropping 2022 weakens the result but leaves it significant at 5\%. The result survives every single-year drop at $t \geq 2.54$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

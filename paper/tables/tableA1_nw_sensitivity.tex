@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\centering
+\caption{Newey--West lag sensitivity for the interaction spread\label{tab:nwsens}}
+\begin{threeparttable}
+\begin{tabular}{ccccc}
+\toprule
+ & \multicolumn{2}{c}{6-month horizon} & \multicolumn{2}{c}{12-month horizon} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+NW lags & $\alpha$ (bps) & $t$-stat & $\alpha$ (bps) & $t$-stat \\
+\midrule
+ 0  & 949 & 2.67 & 490 & 1.57 \\
+ 3  & 949 & 2.82 & 490 & 1.35 \\
+ 6  & 949 & 3.40\sym{***} & 490 & 1.36 \\
+ 9  & 949 & 3.62 & 490 & 1.33 \\
+12  & 949 & 3.80 & 490 & 1.34 \\
+18  & 949 & 4.10 & 490 & 1.40 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item \textit{Notes:} $\alpha$ is invariant across NW lag choices (OLS point estimate), only the $t$-statistic moves with HAC adjustment. $n = 47$ monthly observations at 6m; $n = 47$ at 12m. Primary specification in Table~\ref{tab:alphabyhorizon} uses NW(6). The 6-month $t$-statistic rises monotonically with lag length, indicating negative residual autocorrelation; longer-lag NW becomes mildly anti-conservative rather than conservative. For this reason Table~\ref{tab:alphabyhorizon} reports the non-parametric placebo $p$-value as the headline measure.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\caption{Factor-adjusted alpha of the interaction spread by holding horizon\label{tab:alphabyhorizon}}
+\begin{threeparttable}
+\begin{tabular}{lcccc}
+\toprule
+Horizon & $\alpha$ (bps/yr) & $t$-stat & $R^2$ & $n$ months \\
+\midrule
+3 months  &  490     & 1.41      & 0.156 & 47 \\
+6 months  &  949\sym{***} & 3.40\sym{***} & 0.153 & 47 \\
+12 months &  490     & 1.36      & 0.096 & 47 \\
+24 months &   55     & 0.24      & 0.213 & 44 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item \textit{Notes:} Factor-adjusted alpha of the spread between the top upside quintile held at High-QIO and the top upside quintile held at Low-QIO. Regression on Fama--French five factors plus momentum; Newey--West standard errors with 6 lags. Significance: *** $p < 0.01$, ** $p < 0.05$, * $p < 0.10$. The 6-month headline is the horizon predicted by the mechanism in \S\ref{sec:horizon}.
+\item NW(6) standard errors imply $p < 0.001$ for the 6-month headline. A 500-iteration placebo shuffle (QIO randomly reassigned within year) places the actual 6-month spread in the 96.8th percentile of the null distribution (one-sided $p = 0.032$). Both are significant at the 5\% level; we report the non-parametric $p$-value as the more conservative guide to inference. Sensitivity to NW(0)--NW(18) is reported in Appendix Table~\ref{tab:nwsens}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

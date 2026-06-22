@@ -1,0 +1,20 @@
+# Direct runtime dependencies for the analysis pipeline.
+# Pinned to the environment that produced the paper results
+# (Python 3.14.2, captured 2026-04-22).
+#
+# For a byte-exact reproduction of the full environment (including
+# transitive deps), use requirements-lock.txt instead.
+
+pandas==3.0.2
+numpy==2.4.4
+scipy==1.17.1
+statsmodels==0.14.6
+pyarrow==23.0.1
+
+# Data acquisition
+yfinance==1.2.2
+requests==2.33.1
+
+# Plotting
+matplotlib==3.10.8
+seaborn==0.13.2

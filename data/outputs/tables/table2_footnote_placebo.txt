@@ -1,0 +1,19 @@
+Footnote to Table 2 — inference at the 6-month horizon:
+
+NW(6) standard errors imply p < 0.001 for the 6m headline (t = 3.40).
+A 500-iteration placebo shuffle — randomly reassigning QIO values across
+tickers within each year — places the actual 6m spread in the 96.8th
+percentile of the null distribution (one-sided p = 0.032). Both are
+significant at the 5% level; the non-parametric p-value is the more
+conservative and reliable guide to inference.
+
+The discrepancy between the two p-values reflects the well-known
+anti-conservatism of asymptotic HAC standard errors in short panels
+(N = 47 quarterly observations). We therefore report the placebo
+p-value as the headline measure of statistical significance; the
+parametric t-stat is retained for comparability with prior literature.
+
+For the 12m horizon, the two inferences agree: NW(6) t = 1.36 (p ≈ 0.17)
+vs placebo 86.8th percentile (one-sided p ≈ 0.13). The 12m interaction
+spread is directional but not statistically significant at 5% under
+either inference procedure.

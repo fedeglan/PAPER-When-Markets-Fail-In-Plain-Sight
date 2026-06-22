@@ -1,0 +1,59 @@
+# Citation File Format (CFF) v1.2.0
+# https://citation-file-format.github.io/
+#
+# This file is rendered by GitHub as the "Cite this repository" button.
+# The `preferred-citation` block tells citation tools to surface the
+# paper citation rather than just the code repository.
+
+cff-version: 1.2.0
+message: "If you use this software, please cite both the software and the accompanying paper."
+type: software
+
+title: "When Markets Fail in Plain Sight — replication code"
+abstract: >-
+  Replication code, data pipeline, and figure/table generators for
+  "When Markets Fail in Plain Sight: Analyst Consensus, Institutional
+  Constraints, and Predictable Mispricings in the S&P 500"
+  (Glancszpigel, 2026).
+
+authors:
+  - family-names: Glancszpigel
+    given-names: Federico M.
+    affiliation: Universidad de San Andrés
+    email: fglancszpigel@udesa.edu.ar
+    # ORCID: <<TODO: ORCID iD if available, e.g. 0000-0000-0000-0000>>
+
+version: "1.0.0"
+date-released: "2026-05-01"   # <<TODO: confirm the actual release date
+
+repository-code: "<<TODO: GitHub URL once published>>"
+url: "<<TODO: SSRN abstract page URL once posted>>"
+
+license: MIT
+keywords:
+  - limits to arbitrage
+  - analyst price targets
+  - institutional ownership
+  - benchmark constraints
+  - quasi-indexers
+  - passive investing
+  - market efficiency
+
+# ── Preferred citation: the paper, not the code ───────────────────────────
+preferred-citation:
+  type: article
+  title: >-
+    When Markets Fail in Plain Sight: Analyst Consensus, Institutional
+    Constraints, and Predictable Mispricings in the S&P 500
+  authors:
+    - family-names: Glancszpigel
+      given-names: Federico M.
+      affiliation: Universidad de San Andrés
+  year: 2026
+  month: 5
+  # journal: <<TODO: journal name if accepted, else leave commented>>
+  # volume: <<TODO>>
+  # issue: <<TODO>>
+  # pages: <<TODO>>
+  # doi: <<TODO: DOI if assigned>>
+  # url: <<TODO: SSRN URL>>

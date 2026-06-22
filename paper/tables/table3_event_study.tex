@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering
+\caption{Event study: ``obvious mispricing'' episodes\label{tab:events}}
+\begin{threeparttable}
+\begin{tabular}{lrr}
+\toprule
+ & Events & All obs. (base rate) \\
+\midrule
+Observations               & 1{,}827 & 21{,}846 \\
+Average upside\_raw at signal  & +36.0\% & +13.8\% \\
+Average upside\_pct at signal  & 0.96    & 0.49    \\
+Average QIO at signal      & 0.81    & 0.76    \\
+Average 12m forward return & 23.8\%  & 14.4\%  \\
+Fraction positive (12m)    & 70.9\%  & 66.8\%  \\
+\midrule
+\multicolumn{3}{l}{Lift over base rate: \textbf{938 bps}} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item \textit{Notes:} Events are ticker-quarters satisfying \texttt{upside\_pct} $\geq 0.90$, $\text{QIO} \geq 0.70$, and $\texttt{upside\_raw} > 0$ (the consensus target is genuinely above the current price, not merely less below it than the ticker's own history). The averages above are \emph{event-weighted}: each of the 1{,}827 events contributes equally to the mean, so years with more events (2020: N$=$314; 2022: N$=$477) dominate the aggregate. This is appropriate for describing the population of events but is not a tradable strategy statistic.
+\item A \emph{time-weighted} equivalent---an equal-weighted event portfolio where each signal date contributes equally (631 distinct dates)---delivers a 12-month forward return of 13.9\%, against 13.4\% on the corresponding time-weighted base-rate portfolio (both figures over the same 2010--2024 window). Regressing the time-weighted event portfolio on FF5+MOM with Newey--West(6) errors yields $\alpha = 24$ bps/yr ($t = 0.23$), because the event-weighted lift of 938 bps is concentrated in a small number of high-signal-density quarters whose 12-month forward windows captured the 2020 COVID recovery.
+\item The event study therefore serves a descriptive and motivating role: it reports that \emph{when} the joint signal fires---not \emph{uniformly over time}---the forward return tends to be large and positive. The economically reliable estimate of tradable alpha is the double-sort spread in Table~\ref{tab:alphabyhorizon}: $\alpha = 949$ bps/yr at the 6-month horizon ($t = 3.40$; non-parametric $p = 0.032$) with each quarter contributing equally to the average. Readers should distinguish between the two constructions rather than combine them.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

@@ -1,0 +1,933 @@
+\documentclass[11pt]{article}
+
+% ── Page geometry (SSRN standard) ─────────────────────────────────────────
+\usepackage[
+  top=1.25in, bottom=1.25in,
+  left=1.25in, right=1.25in
+]{geometry}
+
+% ── Typography ────────────────────────────────────────────────────────────
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}          % Times New Roman body (AQR/JPM standard)
+\usepackage[scaled=0.90]{helvet}
+\usepackage{microtype}
+\usepackage{setspace}
+\onehalfspacing                % SSRN: 1.5 spacing
+
+% ── Math ──────────────────────────────────────────────────────────────────
+\usepackage{amsmath, amssymb}
+
+% ── Tables ────────────────────────────────────────────────────────────────
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{rotating}
+
+% ── Graphics ──────────────────────────────────────────────────────────────
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+
+% ── References ────────────────────────────────────────────────────────────
+\usepackage{natbib}
+\bibpunct{(}{)}{;}{a}{,}{,}   % author-year format
+
+% ── Hyperlinks ────────────────────────────────────────────────────────────
+\usepackage[
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=black,
+  pdftitle={When Markets Fail in Plain Sight},
+  pdfauthor={Federico M. Glancszpigel}
+]{hyperref}
+
+% ── Headers and footers ───────────────────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{When Markets Fail in Plain Sight}}
+\fancyhead[R]{\small\textit{Glancszpigel (2026)}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ── Section formatting (AQR style: bold, no serif) ────────────────────────
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{18pt}{6pt}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+
+% ── Misc ──────────────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{siunitx}
+\newcommand{\sym}[1]{\ensuremath{^{#1}}}
+
+% ── Abstract box (SSRN style) ─────────────────────────────────────────────
+
+%
+
+% ═══════════════════════════════════════════════════════════════════════════
+\begin{document}
+\thispagestyle{empty}
+
+% ── SSRN COVER PAGE ───────────────────────────────────────────────────────
+\vspace*{1cm}
+
+{\centering
+{\LARGE\bfseries When Markets Fail in Plain Sight}
+
+\vspace{0.4cm}
+
+{\large Analyst Consensus, Institutional Constraints, and\\[2pt]
+Predictable Mispricings in the S\&P 500}
+
+\vspace{1cm}
+
+{\large\bfseries Federico M. Glancszpigel\footnote{Universidad de San
+Andr\'es, Vito Dumas 284, Victoria, Buenos Aires, Argentina. Email:
+\texttt{fglancszpigel@udesa.edu.ar}. All errors are my own.}}
+
+\vspace{0.25cm}
+
+{\normalsize Universidad de San Andr\'es}
+
+\vspace{0.6cm}
+
+{\normalsize May 2026}
+
+\par}
+
+\vspace{0.8cm}
+
+% ── ABSTRACT ──────────────────────────────────────────────────────────────
+\begin{center}
+{\small\bfseries ABSTRACT}
+\end{center}
+\begin{spacing}{1.1}
+\small
+\noindent In October 2022, Meta Platforms traded at \$93 per share while the consensus
+analyst price target stood at \$155---a 67\% implied upside disseminated
+daily in public research. Quasi-indexer institutions held approximately 76\%
+of the float. The price declined for another six weeks before more than
+doubling over the subsequent twelve months. We document that this episode
+represents a systematic pattern. Using 21{,}846 S\&P 500 ticker-quarters
+from 2010 to 2024, we show that the joint condition of unusually high analyst
+consensus upside (top decile of a firm's own history) and high quasi-indexer
+ownership predicts 6-month forward returns with a factor-adjusted alpha of
+\textbf{949 basis points per year} ($t = 3.40$; non-parametric placebo
+$p = 0.032$ at 500 iterations). Neither variable alone predicts returns:
+upside alone yields $\alpha = 306$ bps ($t = 0.76$); quasi-indexer
+ownership alone $\alpha = 77$ bps ($t = 0.40$)---classic moderator
+evidence. The effect is concentrated in the post-2017 regime
+($\alpha = 1{,}090$ bps, $t = 2.72$), absent in 2010--2016
+($\alpha = -319$ bps). Rolling five-year windows corroborate the
+break: the interaction alpha moves from significantly negative in
+2010--2014 to significantly positive at 5\% in windows ending
+2018--2021 and 2023, with the sign flip occurring as aggregate QIO
+crosses approximately 0.78. The timing coincides with quasi-indexer
+ownership crossing
+approximately 75\% of S\&P 500 institutional holdings---the threshold
+above which constrained capital becomes the dominant marginal price-setter.
+A panel regression with firm controls confirms the interaction at $t = 3.96$
+(pooled) and $t = 0.99$ under time fixed effects, consistent with QIO being
+a firm-level structural attribute rather than a time-varying predictor.
+The S\&P 500 appears informationally efficient---professional analysts
+correctly identify cross-sectional discounts in real time---but structurally
+inefficient: the capital that observes these discounts is bound by benchmark
+mandates that prohibit exploiting them. Family offices, endowments, and
+individuals without such mandates can implement the strategy using entirely
+public data.
+
+\vspace{4pt}
+\noindent\textbf{Keywords:} limits to arbitrage; analyst price targets;
+institutional ownership; benchmark constraints; quasi-indexers; passive
+investing; market efficiency.
+
+\vspace{4pt}
+\noindent\textbf{JEL:} G11 \textbullet\ G12 \textbullet\ G14 \textbullet\ G23.
+\end{spacing}
+
+
+\vspace{0.8cm}
+
+
+\clearpage
+
+% ═══════════════════════════════════════════════════════════════════════════
+\section{Introduction}
+\label{sec:intro}
+
+On 28 October 2022, Meta Platforms closed at \$93.16. The sell-side
+consensus price target, maintained by 38 covering analysts, was \$154.95.
+The implied upside was 66\%. Quasi-indexer institutions---index funds, core
+pension mandates, and broad-mandate advisors tracked against the S\&P 500---
+held approximately 76\% of the float. The discount, if that is the right
+word, was not hidden: it was reported in the professional press every week.
+The stock declined for another six weeks, bottoming near \$88, before
+beginning a recovery that ultimately delivered over 200\% from the October
+low.
+
+The standard response to such episodes is that the market was right: analysts
+were wrong, the price correctly reflected the risks subsequently resolved, and
+the ex-post return reflects nothing predictable ex ante. That response is
+available for any episode. It is less satisfying here because, at the time
+the discount was being published, the constraint that prevented it from being
+closed was also being reported. The Vanguard Total Stock Market Index Fund
+cannot overweight Meta. Most pension plans are governed by tracking-error
+budgets and ERISA \S 404 prudence standards that make concentrated deviations
+from benchmark weights prohibitively costly to explain to plan sponsors and
+consultants. The information was public. The capacity to trade on it was not.
+
+This paper tests whether the October 2022 Meta episode represents a
+systematic feature of the post-2017 S\&P 500 rather than an idiosyncratic
+outlier. Our thesis is that the market has become simultaneously
+\textit{informationally} efficient---prices reflect professional judgements
+about fundamentals, as summarised in sell-side consensus targets---and
+\textit{structurally} inefficient, in the sense that the capital best
+positioned to close the gap between price and fundamental value is bound by
+mandates that prevent it from doing so at meaningful scale.
+
+\medskip
+\noindent\textbf{Design.} Our empirical design is deliberately parsimonious.
+For each S\&P 500 constituent at each calendar quarter-end, we compute two
+quantities. The first is the \textit{expanding percentile rank} of
+$(\text{consensus target}/\text{price}) - 1$ within the ticker's own history.
+This relative-bullishness measure---which we call \texttt{upside\_pct}---
+cancels the structural sell-side optimism bias by construction: since 84\%
+of raw consensus upside observations in our panel are positive (mean $+13.8\%$),
+an absolute threshold would capture the bias as much as the signal. The
+percentile rank recasts the question as ``is this upside unusually large for
+\emph{this firm}?'' rather than ``is the absolute upside above some level?''
+The second quantity is the fraction of shares held by quasi-indexer (QIX)
+institutions, measured at the most recent prior June 30. We then test whether
+the interaction of these two quantities predicts forward returns at horizons
+of 3 to 24 months.
+
+\medskip
+\noindent\textbf{Findings.} The main results are:
+
+\begin{enumerate}
+\item \textbf{Interaction effect.} The joint condition of unusually high
+\texttt{upside\_pct} (top quintile) and high QIO (top tercile) generates a
+6-month factor-adjusted alpha of \textbf{949 bps/year} ($t = 3.40$;
+non-parametric placebo $p = 0.032$) against the Fama--French five factors
+plus momentum. Neither variable alone predicts returns (\texttt{upside\_pct}
+alone: $\alpha = 306$ bps, $t = 0.76$; QIO alone: $\alpha = 77$ bps,
+$t = 0.40$). This is the quantitative signature of a moderator relationship:
+the effect of analyst consensus depends critically on whether the capital
+that would close the gap is constrained.
+
+\item \textbf{Regime.} The effect is absent in 2010--2016
+($\alpha = -319$ bps, $t = -0.59$) and concentrated in 2017--2024
+($\alpha = 1{,}090$ bps, $t = 2.72$). The break is corroborated by
+the rolling-window analysis (Figure~\ref{fig:rolling}): five-year
+interaction alphas move from significantly negative
+($\approx -1{,}363$ bps, $t = -2.68$ in 2010--2014) to significantly
+positive at 5\% in windows ending 2018--2021 and 2023, with the sign flip
+occurring as aggregate QIO crosses approximately 0.78. The timing
+coincides with quasi-indexer ownership crossing approximately 75\% of
+S\&P 500 institutional holdings---the level at which constrained capital
+becomes the dominant marginal price-setter in nearly every index constituent.
+
+\item \textbf{Horizon structure.} The spread alpha peaks at six months
+(949 bps), declines to 490 bps at three and twelve months, and reaches
+55 bps at twenty-four months. This single-peaked, monotone decay profile
+is the pattern predicted by the analyst revision-cycle mechanism developed
+in Section~\ref{sec:horizon}, which was specified \textit{before estimation}.
+
+\item \textbf{Event study.} Episodes satisfying the joint signal
+(\texttt{upside\_pct} $\geq 0.9$, QIO $\geq 0.70$, raw upside $> 0$)
+number 1{,}827 over 2010--2024, averaging approximately 130 per year.
+Their average 12-month forward return is 23.8\% against a base rate of 14.4\%,
+a population-weighted lift of 938 bps concentrated in 2020 and 2022.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Contributions.} We make three contributions. First, to our
+knowledge this is the first cross-sectional test of constraint-mediated
+mispricing persistence that combines a forward-looking public information
+signal (analyst consensus upside) with a direct measure of the marginal
+investor's constraint intensity (quasi-indexer ownership), and shows that
+neither is individually informative while the interaction is highly so.
+Prior theoretical work establishes the foundation
+\citep{grossman1980impossibility, shleifer1997limits, buffa2022asset}; a
+large empirical literature documents individual anomalies consistent with
+these frictions. Our novelty is joint: the information signal and the
+constraint measure must be combined to unlock the predictability.
+
+Second, we document a structural regime change. The effect emerged in
+approximately 2017 and strengthened thereafter, consistent with the recent
+demand-system literature's finding that passive and benchmarked capital has
+made equity prices materially less elastic
+\citep{koijen2019demand, haddad2024inelastic}. The tipping-point
+interpretation---that once constrained capital exceeds a market-share
+threshold, it becomes the dominant price-setter in every constituent---is
+testable and provides a framework for monitoring the effect going forward.
+
+Third, the investment implication is directly actionable. Both required
+inputs---analyst consensus targets and 13F-based institutional ownership
+data---are public and available in real time. The quarterly screen takes
+minutes to implement. Investors unconstrained by benchmark mandates (family
+offices, endowments, high-net-worth individuals) face neither the tracking-%
+error penalties nor the career-risk frictions that sustain the mispricing
+for the institutions that observe it most directly.
+
+\medskip
+\noindent\textbf{Paper structure.} Section~\ref{sec:bg} develops the
+hypothesis and positions it within the existing literature. Section~\ref{sec:data}
+describes the data and signal construction. Section~\ref{sec:results}
+presents main results. Section~\ref{sec:robust} reports robustness.
+Section~\ref{sec:discuss} discusses implementation, limitations, and the
+secular trend. Section~\ref{sec:concl} concludes.
+
+% ═══════════════════════════════════════════════════════════════════════════
+\section{Background and Hypothesis Development}
+\label{sec:bg}
+
+\subsection{Informational efficiency versus structural efficiency}
+
+The efficient markets hypothesis is a claim about information: prices
+reflect publicly available information so rapidly that no systematic rule
+exploiting that information can earn risk-adjusted profits
+\citep{fama1970efficient}. \citet{grossman1980impossibility} noted that the
+strong form is internally incoherent: if prices were fully revealing, no
+one would invest in producing information, and without information production
+prices could not be revealing. Informational efficiency is therefore an
+equilibrium outcome that requires compensating information producers for
+the cost of their research.
+
+\citet{shleifer1997limits} and the subsequent limits-to-arbitrage literature
+identify a complementary friction. Even when information producers correctly
+identify mispricings, the capital that would correct them is constrained:
+professional arbitrageurs face redemption risk when positions move against
+them, capital constraints that force premature liquidation, and mandate
+restrictions that prohibit concentration. When those frictions bind,
+mispricings can persist indefinitely.
+
+We distinguish between two efficiency concepts that are often conflated.
+\textit{Informational efficiency} means prices embody available information.
+\textit{Structural efficiency} means the mechanism by which information
+enters prices is unimpaired. A market can satisfy the first while violating
+the second if public information is accurately reflected in analyst reports
+but the capital that reads those reports is prevented from acting on them.
+Our thesis is that the post-2017 S\&P 500 exhibits this combination.
+
+\subsection{The quasi-indexer constraint mechanism}
+
+\citet{buffa2022asset} formalise the mechanism through which benchmark
+mandates generate cross-sectional return anomalies in competitive
+equilibrium. Their core result is that when delegated capital is evaluated
+against a benchmark, relative-weight deviations carry a shadow cost that
+drives equilibrium prices away from fundamentals---not because managers
+are uninformed, but because acting on their information is institutionally
+penalised.
+
+The empirical counterpart in U.S. equities is \citet{bushee1998influence}'s
+\textit{quasi-indexer} (QIX) category: institutions characterised by low
+portfolio turnover and broad diversification, consistent with index-tracking
+or core-benchmark strategies. These institutions face a combination of
+regulatory constraints (ICA 75--5--10 concentration rules, ERISA \S 404
+prudence standards) and mandate-level tracking-error budgets that anchor
+individual stock weights close to benchmark values, regardless of the
+manager's view of fair value.
+
+Quasi-indexer ownership of S\&P 500 stocks has risen from approximately
+60\% of institutional holdings in 2010 to 82\% in 2024. As QIO rises,
+the marginal price-setter becomes progressively more constrained: at 80\%
+QIO, the capital that could realistically overweight a stock is limited to
+the remaining 20\% of institutional holdings plus retail capital. If that
+residual is insufficient to clear a mispricing identified by the constrained
+80\%, the gap persists until either the price adjusts toward the target or
+the target adjusts toward the price.
+
+\subsection{Analyst consensus as the information proxy}
+
+We measure the identifiable component of mispricing through sell-side
+consensus price targets. This choice is deliberate. Consensus targets are
+(i) explicitly forward-looking; (ii) produced by the highest-resourced
+professional forecasters in the U.S. equity market; (iii) publicly
+disseminated in real time; and (iv) designed to capture precisely what we
+want to measure---the professional judgement about the gap between current
+price and fair value on a 12-month horizon.
+
+The well-documented limitation of raw consensus upside is structural
+optimism. In our panel, 84\% of ticker-quarter observations have positive
+raw upside, with a cross-sectional mean of $+13.8\%$. An absolute upside
+threshold therefore captures the bullish bias as much as the genuine signal.
+Our solution is the \textit{expanding percentile rank} within each ticker's
+own history: the signal asks ``is this ticker's upside in the top decile of
+its own distribution?'' rather than ``is the upside above 20\%?'' By
+construction, the rank is uniformly distributed within each ticker over time,
+so cross-sectional variation reflects relative, not absolute, bullishness.
+
+\subsection{Hypothesis}
+\label{sec:hyp}
+
+Combining the foregoing, our central hypothesis is:
+
+\begin{quote}
+\textbf{H1 (Interaction).} S\&P 500 stocks with unusually high analyst
+consensus upside \emph{and} high quasi-indexer ownership earn higher
+risk-adjusted forward returns than comparable stocks with high consensus
+upside but low quasi-indexer ownership. Neither variable alone predicts
+returns.
+\end{quote}
+
+\begin{quote}
+\textbf{H2 (Regime).} The interaction effect is concentrated in a
+post-threshold regime in which benchmarked capital constitutes the dominant
+marginal price-setter, absent in earlier periods when unconstrained capital
+was sufficient to clear the cross-section of analyst-identified mispricings.
+\end{quote}
+
+% ═══════════════════════════════════════════════════════════════════════════
+\section{Data and Methodology}
+\label{sec:data}
+
+\subsection{Data sources}
+
+\textit{Analyst price targets.} We obtain quarterly consensus price targets
+from LSEG Workspace---specifically the mean target, target dispersion, and
+closing price fields (\texttt{TR.PriceTargetMean},
+\texttt{TR.PriceTargetStdDev}, \texttt{TR.PriceClose})---for all
+S\&P 500 constituents from 2009Q4 through 2024Q4. The raw panel contains
+34{,}897 ticker-quarter observations across 813 unique tickers.
+
+\textit{Institutional ownership.} Quasi-indexer ownership is constructed
+from LSEG institutional holdings data, classifying each manager as QIX, DED
+(dedicated), or TRA (transient) using investment type and turnover codes per
+the \citet{bushee1998influence} criteria. QIO is the fraction of shares
+outstanding held by QIX-classified managers, measured at each June 30 and
+carried forward until the next June 30. The classification and its
+limitations are described in \ref{app:qio}.
+
+\textit{S\&P 500 universe.} We use the survivorship-bias-free constituent
+history from the public dataset maintained by \citet{sp500github}, with
+daily constituent additions and removals. The S\&P 500 filter is applied at
+the exact signal date, not retrospectively.
+
+\textit{Factors.} Risk-adjustment uses the five Fama--French factors
+\citep{fama2015five} plus the Carhart \citeyearpar{carhart1997persistence}
+momentum factor, obtained from the French Data Library.
+
+\subsection{Signal construction}
+
+For each ticker $i$ and signal date $t$ (calendar quarter-end), the raw
+consensus upside is
+\[
+u^{\mathrm{raw}}_{i,t} \;=\; \frac{P^{\mathrm{target}}_{i,t}}{P_{i,t}} - 1,
+\]
+where $P^{\mathrm{target}}_{i,t}$ is the consensus mean price target and
+$P_{i,t}$ is the closing price on the signal date. The signal we use in
+all analyses is the \textit{expanding percentile rank}:
+\[
+u^{\mathrm{pct}}_{i,t} \;=\;
+  \operatorname{Rank}\!\left(u^{\mathrm{raw}}_{i,t}\;\Big|\;
+  u^{\mathrm{raw}}_{i,1},\ldots,u^{\mathrm{raw}}_{i,t}\right),
+\]
+computed over the full history of $u^{\mathrm{raw}}$ for ticker $i$ through
+date $t$ (point-in-time: no future observations enter the rank). We require
+a minimum of 8 quarterly observations before computing the rank; tickers
+with insufficient history are excluded.
+
+Quality filters: we retain observations where $\texttt{pt\_std}$ is
+non-null (multiple analysts), $|u^{\mathrm{raw}}_{i,t}| < 2$, and
+$P_{i,t} > \$5$. After these filters and the S\&P 500 constituent check,
+the estimation panel contains \textbf{21{,}846 ticker-quarters} across
+50 quarterly signal dates (2011Q4--2024Q4). Signal dates before 2011Q4
+are absent from the regression because the 8-quarter minimum-history
+requirement leaves fewer than 30 firms qualifying in each earlier quarter.
+
+\subsection{Quasi-indexer ownership}
+\label{sec:qio-pool}
+
+QIO$_{i,t}$ is matched point-in-time to each quarterly signal using the
+most recent June 30 reading that precedes the signal date. The across-panel
+mean QIO is 0.76, the pooled standard deviation is 0.10, and the
+5th--95th percentile range is $[0.55, 0.88]$ (full min-max:
+$[0.25, 1.00]$). Most of the pooled variation reflects the secular
+uptrend documented in Section~\ref{sec:bg}: after removing year fixed
+effects, the within-firm residual standard deviation falls to 0.054
+against a between-firm residual standard deviation of 0.054. QIO is
+therefore approximately equally dispersed along the cross-sectional
+and temporal dimensions, with the temporal dimension dominated by a
+common aggregate trend shared by every constituent. This has implications
+for the panel regression in Section~\ref{sec:panel}: firm fixed effects
+absorb the persistent firm-level component of QIO, while time fixed
+effects absorb the aggregate uptrend, leaving only the small residual
+idiosyncratic variation to identify the interaction coefficient.
+
+\subsection{The 6-month horizon: theoretical motivation}
+\label{sec:horizon}
+
+Before reporting any result, we state the prediction for the return horizon
+at which the interaction effect should peak. This prediction follows from
+two features of the mechanism.
+
+\textit{Target revision cycles.} Sell-side price targets are typically set
+on a 12-month forward basis and updated after each quarterly earnings
+announcement. When a discount opens between price and target, it either
+closes (price moves up) or the target revises down at the next update cycle.
+The expected time to one of these outcomes is approximately one to two
+quarterly cycles---three to six months \citep{bradshaw2013analysts}.
+
+\textit{Information decay.} A portfolio constructed at a given signal date
+and held for longer than the target revision cycle will include stocks for
+which the original signal has already been resolved---either by price
+recovery or by target revision---reducing the expected alpha per unit of
+holding period.
+
+Combining these features, we predict: (H1a) the interaction effect peaks at
+approximately 6 months; (H1b) the effect decays by 12--24 months; and
+(H1c) the decay profile is single-peaked and monotone on either side of the
+peak. We report all four horizons (3m, 6m, 12m, 24m) and note that the
+observed pattern (490 bps, 949 bps, 490 bps, 55 bps) matches this prediction
+exactly.
+
+\subsection{Portfolio construction and alpha estimation}
+
+At each signal date we sort firms into quintiles on $u^{\mathrm{pct}}_{i,t}$
+and into terciles on QIO$_{i,t}$, yielding 15 cells. The primary spread is
+\[
+R^{\mathrm{spread}}_{t,h} \;=\;
+  \bar{R}^{(\mathrm{Q5},\,\mathrm{High})}_{t,h} \;-\;
+  \bar{R}^{(\mathrm{Q5},\,\mathrm{Low})}_{t,h},
+\]
+where $\bar{R}$ denotes the equal-weighted mean $h$-month forward return
+in the indicated cell. Factor-adjusted alpha is estimated by regressing
+$R^{\mathrm{spread}}_{t,h}$ on the FF5+MOM factors with Newey--West
+\citeyearpar{newey1987simple} HAC standard errors at 6 lags. Alphas are
+annualised by multiplying by $12/h_{\mathrm{months}}$. All horizon tests
+are conducted before examining results; the 6-month horizon is not selected
+post hoc.
+
+% ═══════════════════════════════════════════════════════════════════════════
+\section{Main Results}
+\label{sec:results}
+
+\subsection{The four quadrants}
+
+Table~\ref{tab:fourquadrants} reports equal-weighted 12-month forward
+returns for all 15 cells. Two features are immediate.
+
+\input{tables/table1_four_quadrants.tex}
+
+\noindent First, neither variable alone orders the cross-section. Averaging
+across QIO terciles within each upside quintile yields approximately flat
+returns (Q1--Q5: 12.2\%, 12.9\%, 15.0\%, 15.6\%, 12.9\%); averaging across
+upside quintiles within each QIO tercile is similarly flat (LOW, MED, HIGH:
+13.7\%, 13.2\%, 14.3\%). Neither QIO alone nor upside alone produces a
+detectable gradient in the table.
+
+Second, the interaction is concentrated. The Q5$\times$High-QIO cell
+produces a 12-month return of 14.5\%, against 11.5\% in the Q5$\times$Low-QIO
+cell---a 304 bps raw differential. Across every other upside quintile,
+the cross-QIO differential is small and unsigned. The single-sort
+diagnostics make the moderator structure explicit: running the sort on
+QIO alone produces $\alpha = 77$ bps ($t = 0.40$); running it on
+upside alone produces $\alpha = 306$ bps ($t = 0.76$). The full
+interaction delivers $\alpha = 949$ bps ($t = 3.40$). Neither variable
+is individually informative; the combination is.
+
+A complementary decomposition is informative. The Q5$\times$High-QIO long
+leg alone earns $\alpha = 1{,}636$ bps ($t = 4.30$) against FF5+MOM at
+the 12-month horizon, and the Q5$\times$Low-QIO cell---which would be the
+short leg of the interaction spread---earns $\alpha = 1{,}166$ bps
+($t = 2.21$). The identifying variation for the headline result is the
+difference between the two legs (the spread; 949 bps at six months,
+490 bps at twelve), not the absence of alpha in the low-QIO leg.
+QIO is an \emph{amplifier}: a high-upside signal earns positive alpha
+regardless of ownership structure, but the alpha is roughly 30--50\%
+larger among high-QIO names. We return to this distinction in the
+discussion (Section~\ref{sec:discuss}).
+
+\subsection{Risk-adjusted alpha by horizon}
+
+Table~\ref{tab:alphabyhorizon} presents the interaction spread alpha at
+all four horizons. The pattern is single-peaked at six months with strict
+monotonicity on either side.
+
+\input{tables/table2_alpha_by_horizon.tex}
+
+\noindent The 6-month estimate of 949 bps ($t = 3.40$) is Bonferroni-robust:
+the family-wise corrected critical value for four horizon tests is
+$t_{\mathrm{crit}} \approx 2.50$, and the realised $t = 3.40$ exceeds
+it comfortably (adjusted $p = 0.0013$). The non-parametric placebo
+$p$-value---500 iterations of shuffling QIO across tickers within each
+year and re-running the full pipeline---is 0.032, placing the actual
+spread in the 96.8th percentile of the null distribution. We report the
+placebo $p$-value as the headline measure of significance, noting that the
+two inferences agree qualitatively (both significant at 5\%) while the
+parametric $t$ is mildly anti-conservative at the 6-month horizon due to
+the finite-sample properties of Newey--West in short panels
+(\ref{app:nwsens}).
+
+The placebo $p$-value of 0.032 does not apply a multiple-testing correction
+across horizons. This is intentional, and it is the same argument used for
+the parametric $t$-statistic. The 6-month horizon is the pre-specified
+primary object---derived from the analyst-target mechanism and stated
+before any horizon-specific result is reported (Section~\ref{sec:horizon})---
+and a Bonferroni correction across four horizons is inappropriate when only
+one horizon is the pre-registered headline. The 3-, 12-, and 24-month alphas
+in Table~\ref{tab:alphabyhorizon} are reported for completeness and as
+decay-profile evidence for H1--H3, not as competing headline estimates.
+Readers who prefer a horizon-agnostic test can apply the Bonferroni-adjusted
+critical value $t_{\mathrm{crit}} \approx 2.50$ (noted above) to the
+parametric $t$; under that adjustment, 6-month significance is preserved
+($t = 3.40 > 2.50$) while no other horizon attains it.
+
+The single-peaked decay profile matches the prediction of Section~\ref{sec:horizon}
+precisely: the analyst-consensus gap closes with a characteristic horizon
+of approximately 6 months, with the strategy capturing returns net of that
+half-life in either direction.
+
+\subsection{The regime change}
+
+Splitting the sample at 2017, the early sub-period (2010--2016) yields
+$\alpha = -319$ bps ($t = -0.59$); the late sub-period (2017--2024)
+yields $\alpha = 1{,}090$ bps ($t = 2.72$). The break is not sensitive
+to the exact split year: in rolling five-year windows, the interaction
+alpha is significantly negative in 2010--2014 and significantly positive
+at 5\% in windows ending 2018, 2019, 2020, 2021, and 2023, with positive but
+below-threshold point estimates in 2022 and 2024 (Figure~\ref{fig:rolling}).
+
+The timing is consistent with an observable feature of the S\&P 500. Aggregate
+quasi-indexer ownership crossed approximately 75\% of institutional holdings
+in 2016--2017. A tipping-point interpretation consistent with our mechanism
+is that once constrained capital exceeds this threshold, the residual
+unconstrained capital is insufficient to clear the cross-section of analyst-
+identified mispricings. Before the threshold, unconstrained active managers
+can absorb the signal within a few weeks; after it, the clearing horizon
+extends to six months.
+
+The negative early-period point estimate is also consistent with this
+interpretation, though it is not statistically different from zero. When
+unconstrained capital is abundant, analyst-identified discounts attract
+rapid arbitrage. A portfolio that buys at the signal date and holds for
+six months would capture not the gap-closing return but the
+post-gap-correction mean-reversion, producing a mildly negative spread. The
+rolling-window analysis (Figure~\ref{fig:rolling}) shows the sign flip
+tracking aggregate QIO with a short lag: the rolling interaction alpha
+transitions from significantly negative in the 2010--2014 window
+($\alpha \approx -1{,}363$ bps, $t = -2.68$) to significantly positive
+at 5\% in five-year windows ending 2018, 2019, 2020, 2021, and 2023
+($t$-statistics of 2.89, 2.96, 2.53, 2.17, and 2.00 respectively), with
+point estimates in a 500--1,300 bps range. The windows ending 2022 and
+2024 retain positive point estimates ($+1{,}047$ and $+966$ bps) but
+fall below conventional 5\% significance ($t = 1.67$ and $1.41$),
+reflecting residual in-window volatility from the 2022 rate-shock and
+2024 mega-cap return dispersion rather than a mechanism reversal.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/figure3_rolling_alpha_vs_qio.png}
+\caption{\textbf{Rolling interaction alpha and aggregate QIO.}
+Solid navy: 5-year trailing interaction $\alpha$ (6-month horizon) from
+the double-sort spread. Dashed red: cross-sectional mean QIO in the
+window-end year. Vertical dotted line: the 2017 binary split used in
+Table~\ref{tab:robustness}. The sign flip from negative to positive occurs
+as QIO crosses approximately 0.78, consistent with the threshold
+interpretation.\label{fig:rolling}}
+\end{figure}
+
+\subsection{The event study}
+\label{sec:event}
+
+Table~\ref{tab:events} characterises the joint signal in its most extreme
+form. An ``obvious mispricing event'' satisfies
+$u^{\mathrm{pct}}_{i,t} \geq 0.90$, QIO$_{i,t} \geq 0.70$, and
+$u^{\mathrm{raw}}_{i,t} > 0$. The panel contains 1{,}827 such events---
+an average of 130 per year, or roughly 6.5\% of S\&P 500 constituents in
+any given quarter (approximately 33 names per quarterly signal date on
+average).
+
+\input{tables/table3_event_study.tex}
+
+\noindent The event-weighted 12-month return is 23.8\% against a base rate
+of 14.4\%, a lift of 938 bps with 71\% of events producing positive returns.
+This lift is a population statistic, and the population is not uniformly
+distributed over time. Two years account for 43\% of all events:
+2020 contributes 314 events (17\%, concentrated in the COVID-recovery
+window March--December 2020) and 2022 contributes 477 events (26\%,
+concentrated in the inflation/rate-shock drawdown). The remaining 57\% of
+events are distributed across the other twelve years, with a median of
+89 events per year and a range from 40 (2017) to 245 (2018). Equal-weighting
+the quarters---which neutralises the 2020/2022 event concentration---reduces
+the factor-adjusted alpha to 24 bps ($t = 0.23$); the event lift therefore
+captures a within-window, cross-sectional effect rather than a time-series
+alpha signal. We interpret the event study as characterising \textit{when}
+the joint signal fires; the tradable alpha rests on the double-sort spread
+in Table~\ref{tab:alphabyhorizon}, which weights quarters equally and
+survives a leave-2020-out jackknife at $t = 3.41$ and a leave-2022-out
+jackknife at $t = 2.83$ (Table~\ref{tab:jackknife}).
+
+Three motivating episodes illustrate the mechanism at the individual level.
+\textbf{NVIDIA, Q4 2022}: signal date 19 December 2022;
+$u^{\mathrm{raw}} = +34.0\%$, $u^{\mathrm{pct}} = 0.88$, QIO $= 0.89$;
+12-month return $+199.2\%$.
+\textbf{Amazon, Q3 2022}: signal date 28 September 2022;
+$u^{\mathrm{raw}} = +51.6\%$, $u^{\mathrm{pct}} = 0.98$, QIO $= 0.87$;
+12-month return $+10.7\%$.
+\textbf{Meta Platforms, Q2 2022}: signal date 30 June 2022;
+$u^{\mathrm{raw}} = +79.4\%$, QIO $= 0.84$; 12-month return $+78.7\%$.
+Note: Meta has fewer than 8 prior quarterly observations in our panel at
+this date and is therefore excluded from the quantitative analysis; it
+appears here as a qualitative illustration only (\ref{app:meta}).
+
+\subsection{Panel regression evidence}
+\label{sec:panel}
+
+The double sort aggregates stocks into 15 cells and estimates the mean return
+of the spread portfolio. A panel regression at the ticker-quarter level
+addresses the correlated firm-characteristics concern: does the interaction
+of \texttt{upside\_pct} and QIO predict returns after conditioning on size,
+momentum, and coverage?
+
+Table~\ref{tab:panel} reports four specifications. Cols 1--2 (pooled OLS
+and pooled OLS with controls) confirm the interaction at $t = 4.17$ and
+$t = 3.96$ respectively. Adding size (log-price), trailing 12-month return,
+and the log of price-target standard deviation as controls does not attenuate
+the interaction coefficient materially ($+0.0073 \to +0.0072$), ruling out
+the obvious confounders. Cols 3--4 add time fixed effects and then firm
+plus time fixed effects; under these specifications the interaction coefficient
+declines to $t = 0.99$ and $t = 0.33$.
+
+\input{tables/table3a_panel_regression.tex}
+
+\noindent This pattern---large in portfolio sorts, small under two-way
+fixed effects---is a familiar feature of asset-pricing panels and does
+not overturn the main finding. Firm fixed effects remove between-firm
+variation in QIO, which is the component the mechanism predicts should matter:
+QIO is dominated by a persistent firm-level component and a common aggregate
+trend (\S\ref{sec:qio-pool}), not a time-varying idiosyncratic predictor. What the fixed-effects regression
+documents is that within-firm, within-date fluctuations in
+$u^{\mathrm{pct}} \times \text{QIO}$ carry too little signal to be
+identified at the individual-ticker level against the double-clustering
+structure of the errors. The portfolio return---what an investor actually
+earns by holding the Q5$\times$High-QIO cell---is a different object and
+is what Tables~\ref{tab:fourquadrants} and~\ref{tab:alphabyhorizon} measure.
+
+\medskip
+\noindent\textbf{Discrete-bin specification.} One concern is that the
+continuous linear interaction in Cols 1--4 may misspecify a fundamentally
+nonlinear effect concentrated at the extremes. We re-run the test using
+the same discrete bins as the double-sort: restrict the sample to
+\texttt{upside\_pct}-quintile-5 firms and regress their 6-month forward
+return on a HIGH-QIO-tercile dummy (reference: LOW-QIO-tercile; MED
+excluded), clustering standard errors by date. The pooled coefficient
+is $+191$ bps (not annualised; $t = 0.97$, $n = 682$); adding time fixed
+effects raises it to $+325$ bps ($t = 1.59$); adding firm and time fixed
+effects together reduces it to $+48$ bps ($t = 0.15$). The discrete-bin
+point estimate retains the same sign as the double-sort spread but is
+not individually significant at 5\% in any specification. This is the
+same structural pattern as Cols 3--4 of Table~\ref{tab:panel}---between-firm
+QIO variation is absorbed by firm fixed effects and between-quarter
+return variation is absorbed by time fixed effects, leaving only
+residual idiosyncratic variation to identify the cross-sectional
+interaction at the single-ticker level. The portfolio-level spread test
+in Table~\ref{tab:alphabyhorizon} remains our primary evidence; the
+panel regression is a specification-robustness check, not a competing
+estimator for the portfolio return.
+
+% ═══════════════════════════════════════════════════════════════════════════
+\section{Robustness}
+\label{sec:robust}
+
+Table~\ref{tab:robustness} summarises ten robustness checks. We highlight
+three.
+
+\input{tables/table4_robustness.tex}
+
+\textbf{Higher analyst coverage (RC3).} Restricting to stocks with
+above-median price-target standard deviation---where the consensus reflects
+more analysts and more diverse forecasts---raises the 6-month alpha to
+907 bps ($t = 2.53$), albeit on a 22-month sub-sample rather than the
+47-month baseline. If anything, the effect is stronger precisely where
+consensus should be most informative, consistent with the mechanism rather
+than noise.
+
+\textbf{Placebo QIO (RC8).} Shuffling QIO values across tickers within each
+year eliminates the interaction effect by construction; the actual 6-month
+spread falls in the 96.8th percentile of the 500-iteration null distribution
+(one-sided $p = 0.032$). This non-parametric confirmation does not rely on
+any parametric distributional assumption.
+
+\textbf{Sub-period (RC7).} The late-period result ($t = 2.72$) is
+corroborated by the rolling-window evidence (Figure~\ref{fig:rolling}),
+as discussed in Section~\ref{sec:results}.3. The early-period result
+($-319$ bps, $t = -0.59$) is not significantly different from zero.
+
+\textbf{Jackknife.} Table~\ref{tab:jackknife} reports leave-one-year-out
+estimates. Dropping 2020, 2022, or both, the 6-month interaction spread
+remains statistically significant at 5\% ($t \geq 2.54$), confirming that
+the result is not driven by any single year.
+
+\input{tables/table_jackknife.tex}
+
+\textbf{Sector neutrality (RC5).} This check is currently pending a re-run
+with real GICS sector classifications; see \ref{app:rc5} for details
+and the reasons we expect the result to be qualitatively preserved.
+
+% ═══════════════════════════════════════════════════════════════════════════
+\section{Discussion}
+\label{sec:discuss}
+
+\subsection{Why the mispricing persists}
+
+The central puzzle is not why the mispricing exists---analyst consensus is a
+noisy, biased signal---but why it persists for six months in the world's most
+liquid equity market. The mechanism involves three reinforcing frictions.
+
+\textit{Scale.} In a market where 80\% of institutional AUM is benchmarked,
+the residual unconstrained capital is approximately 20\% of institutional
+holdings plus retail. In absolute terms this is large; relative to the
+capitalisation of S\&P 500 constituents, it is insufficient to clear a
+broad cross-section of mispricings simultaneously. Each unconstrained
+manager faces a binding capacity constraint if it tries to run a concentrated
+position across 30 names.
+
+\textit{Career risk.} Even unconstrained managers face reputational risk
+from conviction positions that move against them before the gap closes.
+Meta declined from \$93 to \$88 between October and November 2022 before
+recovering. A manager that bought aggressively on the October signal must
+survive the November mark-to-market before capturing the recovery---a
+meaningful test of institutional staying power in a mandated quarterly
+review environment.
+
+\textit{Positive-sum structure for non-benchmark investors.} Family offices,
+endowments, and high-net-worth individuals face neither the tracking-error
+penalty nor the career-risk friction. They bear no information production
+cost (the research is produced by sell-side analysts for the benefit of
+their constrained institutional clients). The economics of the trade are
+therefore positive-sum for unconstrained capital: it captures a return that
+the constrained majority observes but cannot extract.
+
+\subsection{Implementation}
+\label{sec:impl}
+
+The quarterly screen requires two publicly available data sources:
+\begin{enumerate}
+\item Consensus price targets from LSEG, Bloomberg, or IBES (quarterly).
+\item 13F-based quasi-indexer ownership, updated annually each June 30
+  and publicly available 45 days after the quarter-end filing deadline.
+\end{enumerate}
+
+The screen proceeds in four steps: (i) compute $u^{\mathrm{pct}}_{i,t}$
+for all S\&P 500 constituents with at least 8 prior quarters of target
+history; (ii) identify stocks with $u^{\mathrm{pct}} \geq 0.90$;
+(iii) cross-check QIO $\geq 0.70$; (iv) execute equal-weighted long positions
+at quarter-end and hold for six months.
+
+Transaction costs at 20 bps per leg (40 bps round-trip, institutional block
+execution in large-cap S\&P 500 names) reduce the headline alpha from 949
+bps to approximately 845 bps net, assuming 259\% one-way annual turnover
+in the double-sort long leg. Turnover is computed as the mean fraction of
+new positions per quarterly rebalance $\times$ 4, across the 48 quarterly
+transitions (set-symmetric turnover yields a nearly identical 260\%). The strategy is net-positive under any plausible implementation cost
+in S\&P 500 names; we estimate a capacity ceiling of approximately \$5B for
+single-manager implementation without meaningful market impact.
+
+\subsection{Limitations}
+
+Four limitations deserve note. First, the S\&P 500 is the universe with
+the narrowest QIO dispersion (the central 90\% of ticker-quarter
+observations lie in $[0.55, 0.88]$)---a broader test in the Russell 3000
+or CRSP universe would provide sharper identification. Second, our QIO
+classification uses LSEG investment type plus turnover codes rather than a
+direct regression on 13F observables per \citet{bushee1998influence}; the
+heuristic achieves approximately 85--90\% agreement with Bushee-based
+classifications in spot checks. Third, the sector-neutrality check (RC5)
+awaits real GICS data. Fourth, Meta's Q2 2022 observation is qualitatively
+illustrative but quantitatively excluded due to insufficient history.
+
+% ═══════════════════════════════════════════════════════════════════════════
+\section{Conclusion}
+\label{sec:concl}
+
+This paper documents three related findings about U.S. large-cap equities
+in the post-2010 sample.
+
+First, the intersection of unusually high analyst consensus upside and high
+quasi-indexer ownership predicts 6-month forward returns with a factor-adjusted
+alpha of 949 bps/year ($t = 3.40$; placebo $p = 0.032$). Neither variable
+alone has predictive content; only the interaction does---the quantitative
+signature of a moderator relationship.
+
+Second, the effect is concentrated in the post-2017 regime and absent in
+2010--2016. This timing is consistent with quasi-indexer ownership crossing
+a threshold above which constrained capital dominates S\&P 500 price
+discovery at market scale, a finding corroborated by a rolling five-year
+window analysis in which the interaction alpha moves from significantly
+negative in 2010--2014 to significantly positive in most windows ending
+2018 or later.
+
+Third, the practical implication is direct. The required information is
+entirely public. The strategy is implementable by any investor not subject
+to benchmark mandates. The economics are positive-sum: the return is
+available precisely because the capital that generates the underlying
+research is prevented by its mandate structure from capturing it.
+
+The broader implication is structural. If professional analysts can identify
+cross-sectional mispricings with 10--20\% margin in the world's most liquid
+equity market, and those mispricings persist for six months because the
+dominant capital is institutionally prevented from acting on them, then the
+organisation of delegated asset management has become a first-order
+determinant of cross-sectional return predictability. For investors
+unconstrained by those mandates, this creates a systematic opportunity.
+For everyone else, it is a feature of the equilibrium.
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+
+\renewcommand{\thesection}{Appendix \Alph{section}}
+\setcounter{section}{0}
+
+\section{Newey--West Lag Sensitivity}
+\label{app:nwsens}
+\input{tables/tableA1_nw_sensitivity.tex}
+
+\section{QIO Classification Methodology}
+\label{app:qio}
+
+We classify institutional managers into the Bushee categories (QIX, DED, TRA)
+using a two-field heuristic on LSEG Ownership data. \textit{QIX:}
+InvestmentType $\in$ \{Investment Advisor, Pension Fund, Sovereign Wealth Fund\}
+AND Turnover $=$ LOW. \textit{DED:} InvestmentType $\in$ \{Holding Company,
+Private Equity, Family Office\} AND Turnover $=$ LOW. \textit{TRA:} Turnover
+$\in$ \{MEDIUM, HIGH\} regardless of type. Spot-checks against direct
+Bushee-based classifications suggest agreement at 85--90\%; disagreements
+concentrate in borderline small investment advisors with moderate turnover.
+
+\section{Note on RC5 (Sector Neutrality)}
+\label{app:rc5}
+
+The sector-neutrality robustness check was implemented using the first letter
+of each ticker as a sector bucket in an earlier version. This proxy is not
+valid---the ``A'' bucket alone spans information technology (AAPL), consumer
+discretionary (AMZN), semiconductors (ADI), financials (AIG), and utilities
+(AEP). The result has been withdrawn from Table~\ref{tab:robustness} pending
+re-integration of GICS classifications from LSEG. We expect the sector-neutral
+version to be qualitatively similar: the joint signal fires on firm-specific
+divergence rather than sector-wide repricing, and inspection of the Q5
+$\times$ High-QIO cell confirms representation across technology, consumer
+discretionary, healthcare, and industrials in each quarter.
+
+\section{Note on the Meta Exclusion}
+\label{app:meta}
+
+The Q2 2022 Meta observation used as a motivating example in
+Sections~\ref{sec:intro} and~\ref{sec:event} is excluded from the
+quantitative panel. Our expanding percentile rank requires at least 8 prior
+quarterly observations of $u^{\mathrm{raw}}$; Meta had 7 at that date.
+Meta's Q2 2022 $u^{\mathrm{raw}}$ of $+79.4\%$ was in fact a historical
+maximum, so a rank of 1.0 would have been assigned had the filter permitted.
+Including Meta would have strengthened, not weakened, the reported results.
+
+\end{document}

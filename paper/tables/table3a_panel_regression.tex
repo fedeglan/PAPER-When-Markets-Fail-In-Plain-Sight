@@ -1,0 +1,37 @@
+\begin{table}[htbp]
+\centering
+\caption{Panel regression of 6-month forward returns on the upside $\times$ QIO interaction\label{tab:panel}}
+\begin{threeparttable}
+\begin{tabular}{lcccc}
+\toprule
+ & (1) & (2) & (3) & (4) \\
+ & Pooled & + controls & Time FE & Firm + time FE \\
+\midrule
+upside\_pct ($z$)         & $+0.0060$\sym{***} & $+0.0020$ & $-0.0023$ & $-0.0105$\sym{***} \\
+                          & $(3.53)$ & $(1.06)$  & $(-1.04)$ & $(-4.12)$ \\
+QIO ($z$)                 & $-0.0042$\sym{**}  & $-0.0002$ & $-0.0011$ & $-0.0049$ \\
+                          & $(-2.38)$ & $(-0.08)$ & $(-0.45)$ & $(-1.19)$ \\
+\textbf{upside $\times$ QIO}   & $\mathbf{+0.0073}$\sym{***} & $\mathbf{+0.0072}$\sym{***} & $+0.0017$  & $+0.0006$ \\
+                          & $(4.17)$ & $(3.96)$  & $(0.99)$  & $(0.33)$ \\[3pt]
+log(price)                &          & $-0.0420$\sym{***} & $-0.0198$\sym{***} & $-0.1134$\sym{***} \\
+                          &          & $(-7.31)$ & $(-3.23)$ & $(-9.27)$ \\
+12m trailing return       &          & $-0.0211$\sym{***} & $+0.0001$ & $-0.0350$\sym{**} \\
+                          &          & $(-2.64)$ & $(0.01)$  & $(-2.45)$ \\
+log(1 + pt\_std)          &          & $+0.0284$\sym{***} & $+0.0074$ & $-0.0008$ \\
+                          &          & $(4.83)$  & $(1.19)$  & $(-0.09)$ \\
+\midrule
+Firm fixed effects        & No & No & No  & Yes \\
+Time fixed effects        & No & No & Yes & Yes \\
+Cluster: firm             & Yes & Yes & Yes & Yes \\
+Cluster: time             & --  & --  & Yes & Yes \\
+Observations              & 17{,}530 & 17{,}530 & 17{,}530 & 17{,}530 \\
+$R^2$                     & 0.003 & 0.016 & 0.016 & 0.054 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item \textit{Notes:} Dependent variable is the 6-month forward return. \texttt{upside\_pct} and \texttt{QIO} are standardised ($z$-scores). The interaction term is their product.  Controls are log-price (size proxy), the ticker's 12-month trailing total return (momentum), and $\log(1 + \texttt{pt\_std})$ (coverage-dispersion proxy). Columns (1)--(2) are OLS with firm-clustered standard errors. Columns (3)--(4) estimate fixed-effects panels with double-clustered standard errors by firm and time. Significance: *** $p<0.01$, ** $p<0.05$, * $p<0.10$.
+\item The interaction survives pooled OLS and firm-level controls (Cols 1--2) but is statistically absorbed once time fixed effects with double-clustering are imposed (Cols 3--4). This pattern is characteristic of asset-pricing panels: the portfolio-level spread isolates the mean return of a long-short strategy, whereas the panel regression measures cross-sectional ranking power after absorbing firm- and time-specific components. QIO varies pooled-wise with a standard deviation of 0.10, but most of this variation reflects the aggregate uptrend documented in Section~\ref{sec:data} (from 0.59 in 2010 to 0.83 in 2024); the residual dispersion after removing year fixed effects is only 0.054 within-firm and 0.054 between-firm. The combination of firm and time fixed effects therefore removes the bulk of the variation on which the mechanism operates. We treat the portfolio-level test (Table~\ref{tab:alphabyhorizon}) as the economically relevant test for the trading claim, and the panel regression here as a diagnostic on whether the double-sort pattern is driven by correlated firm characteristics: it is not (Cols 1--2) at the firm-average level, but the doubly demeaned idiosyncratic residual is too small to identify the interaction from this panel.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

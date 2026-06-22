@@ -1,4 +1,10 @@
-MIT License
+MIT License — applies to the SOURCE CODE in this repository only.
+
+Data is NOT covered by this license. Each data source has its own
+terms; see DATA.md for the per-source acquisition recipe and the
+applicable license / terms of use. In particular, the LSEG /
+Refinitiv inputs are proprietary and require an independent
+subscription; they are not redistributed by this repository.
 
 Copyright (c) 2026 Federico Glancszpigel
 

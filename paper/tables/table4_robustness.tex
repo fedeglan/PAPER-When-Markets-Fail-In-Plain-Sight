@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\caption{Robustness of the interaction alpha\label{tab:robustness}}
+\begin{threeparttable}
+\begin{tabular}{lp{5cm}rrl}
+\toprule
+Check & Description & $\alpha$ (bps/yr) & $t$-stat & Verdict \\
+\midrule
+RC1       & Raw upside (no percentile rank)           &   343 &  1.06  & Consistent (weaker) \\
+RC2       & QIO quintiles (Q5--Q1) instead of terciles &   445 &  1.31  & Consistent \\
+RC3       & pt\_std $\geq$ median [sub-sample]         &   907 &  2.53\sym{**}  & Sub-sample, underpowered \\
+RC4\_3m   & Horizon 3 months                           &   490 &  1.41  & Consistent \\
+RC4\_6m   & Horizon 6 months                           &   949\sym{***} &  3.40\sym{***} & Consistent (headline) \\
+RC4\_24m  & Horizon 24 months                          &    55 &  0.24  & Decayed \\
+RC6       & SMB confirmation run                       &   490 &  1.36  & Consistent \\
+RC7\_early& Sub-period 2010--2016                      &  $-319$ & $-0.59$ & Opposite sign \\
+RC7\_late & Sub-period 2017--2024                      &  1{,}090\sym{***} &  2.72\sym{***} & Stronger \\
+RC8       & Placebo QIO shuffle, $N{=}500$             &  $\approx 5$ & (non-param) & Passes ($p=0.032$ at 6m) \\
+RC10      & Net of 20 bps round-trip cost              &   470 &  1.36  & Consistent \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item \textit{Notes:} Baseline is the 12-month interaction spread $(Q5 \times \text{High QIO}) - (Q5 \times \text{Low QIO})$, regressed on FF5+MOM with Newey--West(6) standard errors. Baseline $\alpha = 490$ bps/yr, $t=1.36$ at 12m. Each row replaces one design element. Significance: *** $p<0.01$, ** $p<0.05$, * $p<0.10$. RC5 (sector neutrality using GICS) is omitted: the original implementation used ticker first-letter as a sector proxy and has been withdrawn; a re-run with real GICS codes is available on request (see~\ref{app:rc5}). RC9 (alternative QIO as raw holder count) has been withdrawn: raw counts are not comparable across firms of different size; a normalised alternative requires additional data. RC8 reports the placebo mean; the headline of RC8 is the percentile of the baseline within the 500-iteration null distribution.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

@@ -1,0 +1,2 @@
+rc,description,alpha_bps,t_stat,n_months,verdict
+RC5,sector-neutral (ticker-initial bucket proxy),177.3344352355273,0.5285964471142226,50,DROPPED — first-letter-of-ticker is not a valid sector proxy; awaiting real GICS sector data from LSEG

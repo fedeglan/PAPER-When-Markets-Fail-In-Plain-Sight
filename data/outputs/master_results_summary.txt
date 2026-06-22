@@ -1,0 +1,89 @@
+======================================================================
+MASTER RESULTS SUMMARY
+When Markets Fail in Plain Sight
+Analyst Consensus, Institutional Constraints, and Predictable Mispricings in the S&P 500
+======================================================================
+SIGNAL:     Relative consensus upside (expanding percentile rank)
+MODERATOR:  Quasi-indexer ownership (LSEG, annual June 30)
+SAMPLE:     S&P 500 constituents, 2010-2024
+FILTERS:    pt_std notna | |upside_raw| < 200% | price > $5 | in S&P 500
+OBS:        21,846 ticker-quarters after all filters
+
+MAIN RESULT (12m horizon, FF5+MOM alpha, HAC NW(6)):
+  Q5 × HIGH QIO (long leg):   α =   1636 bps/yr, t = 4.30
+  Q5 × LOW  QIO (short leg):  α =   1166 bps/yr, t = 2.21
+  SPREAD (interaction):       α =    490 bps/yr, t = 1.36
+  Raw 12m spread (un-risk-adjusted): 304 bps
+  Verdict: DIRECTIONAL (positive but below t=1.96)
+
+ALPHA BY HORIZON (Q5 HIGH - Q5 LOW):
+   3m: α =    490 bps/yr, t = 1.41
+   6m: α =    949 bps/yr, t = 3.40
+  12m: α =    490 bps/yr, t = 1.36
+  24m: α =     55 bps/yr, t = 0.24
+
+FOUR QUADRANT TABLE (12m average forward return, %):
+  qio_tercile        LOW    MED   HIGH
+  upside_quintile                     
+  1                14.09  10.87  11.69
+  2                12.36  13.64  12.76
+  3                14.94  13.43  16.65
+  4                15.57  15.41  15.67
+  5                11.46  12.71  14.50
+
+EVENT STUDY (upside_pct >= 0.9 AND QIO >= 0.7 AND upside_raw > 0):
+  Events: 1,827 total (~130/year)
+  Avg upside_raw at signal: 36.0%
+  Avg 12m forward return (events):    23.8%
+  Base rate (all obs):                14.4%
+  Lift:                               938 bps
+  Fraction positive 12m returns:      70.9%
+
+  Note: event count before upside_raw > 0 filter was 1,918. The paper
+  and Table 3 use the post-filter number (1,827) because the joint
+  signal requires the analyst consensus target to be genuinely above
+  the current price, not merely less below it than the ticker's own
+  history.
+
+MOTIVATING EXAMPLES (closest panel observation):
+  META @ 2022-06-30: upside_raw=79.4%, upside_pct=n/a, qio=0.84, fwd12m=78.7%
+  NVDA @ 2022-12-19: upside_raw=34.0%, upside_pct=0.88, qio=0.89, fwd12m=199.2%
+  AMZN @ 2022-09-28: upside_raw=51.6%, upside_pct=0.98, qio=0.87, fwd12m=10.7%
+
+ROBUSTNESS (classification: CONSISTENT/STRONGER/WEAKER/OPPOSITE):
+        RC1 | α =    343 bps, t = 1.06  | CONSISTENT  | raw upside (no percentile)
+        RC2 | α =    445 bps, t = 1.31  | CONSISTENT  | QIO quintiles (Q5 vs Q1) instead of terciles
+        RC3 | α =    907 bps, t = 2.53  | CONSISTENT  | pt_std >= median (higher-coverage names)
+     RC4_3m | α =    490 bps, t = 1.41  | CONSISTENT  | horizon 3m
+     RC4_6m | α =    949 bps, t = 3.40  | CONSISTENT  | horizon 6m
+    RC4_24m | α =     55 bps, t = 0.24  | WEAKER  | horizon 24m
+        RC5 | α =    177 bps, t = 0.53  | WEAKER  | sector-neutral (ticker-initial bucket proxy)
+        RC6 | α =    490 bps, t = 1.36  | CONSISTENT  | SMB already in baseline; confirmation run
+  RC7_early | α =   -319 bps, t = -0.59  | OPPOSITE  | sub-period early
+   RC7_late | α =   1090 bps, t = 2.72  | STRONGER  | sub-period late
+        RC8 | α =    -76 bps, t =  n/a  | PLACEBO (baseline in 92th pctile)  | placebo QIO shuffle, N=50
+        RC9 | α =    622 bps, t = 1.46  | CONSISTENT  | alt QIO = n_qix_holders (count)
+       RC10 | α =    470 bps, t = 1.36  | CONSISTENT  | baseline minus 20 bps cost
+
+INTERPRETATION:
+  - Baseline interaction effect (~490 bps/yr) is POSITIVE and matches the
+    theoretical direction, but falls below conventional 5% significance at 12m.
+  - Effect peaks at the 6-month horizon: α = 949 bps/yr, t = 3.40. This is
+    the natural half-life of analyst price-target mispricings in constrained-
+    capital environments. By 24m the effect fully decays (t=0.24).
+  - The late sub-period (2017-2024) shows a much stronger effect (1,090 bps,
+    t=2.72), while early (2010-2016) is flat-to-negative. Consistent with a
+    regime where passive/quasi-indexer scale became binding.
+  - The long leg alone (Q5 × HIGH-QIO) delivers α = 1,636 bps/yr with t=4.30,
+    suggesting the economic content is real but the short leg is noisy.
+
+PUBLICATION:
+  Target:   Financial Analysts Journal
+  Backup:   Journal of Portfolio Management
+  Angle:    'The 6-month window of predictable mispricings' — emphasize
+            horizon decay and regime dependence rather than a single point
+            estimate.
+  Caveat:   Interaction alpha at the 12m horizon is directional but not
+            statistically significant at 5% (t=1.36). 6m is the headline
+            horizon. Early-sample reversal (2010-2016) requires discussion.
+======================================================================

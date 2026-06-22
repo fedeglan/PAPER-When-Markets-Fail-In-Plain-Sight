@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\caption{Average 12-month forward return by upside quintile and QIO tercile\label{tab:fourquadrants}}
+\begin{threeparttable}
+\begin{tabular}{lccc}
+\toprule
+ & \multicolumn{3}{c}{QIO Tercile} \\
+\cmidrule(lr){2-4}
+Upside Quintile & Low & Medium & High \\
+\midrule
+Q1 (lowest)  & 14.09\% & 10.87\% & 11.69\% \\
+Q2           & 12.36\% & 13.64\% & 12.76\% \\
+Q3           & 14.94\% & 13.43\% & 16.65\% \\
+Q4           & 15.57\% & 15.41\% & 15.67\% \\
+Q5 (highest) & 11.46\% & 12.71\% & 14.50\% \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item \textit{Notes:} Equal-weighted average 12-month forward returns, quarterly portfolio formation, 2010--2024. Within each signal date, firms are sorted into quintiles on \texttt{upside\_pct} (the expanding percentile rank of $(\text{target}/\text{price})-1$ within the firm's own history) and into terciles on QIO (quasi-indexer ownership fraction). The headline spread (Q5 High minus Q5 Low) is 304 bps raw; factor-adjusted alphas by horizon are reported in Table~\ref{tab:alphabyhorizon}. Sample: 21{,}846 ticker-quarters, 549 unique tickers.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

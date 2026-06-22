@@ -1,0 +1,81 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "when-markets-fail"
+version = "1.0.0"
+description = "Replication code for 'When Markets Fail in Plain Sight' (Glancszpigel, 2026)"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.14,<3.15"
+authors = [{name = "Federico Glancszpigel"}]
+
+dependencies = [
+    "pandas==3.0.2",
+    "numpy==2.4.4",
+    "scipy==1.17.1",
+    "statsmodels==0.14.6",
+    "pyarrow==23.0.1",
+    "yfinance==1.2.2",
+    "requests==2.33.1",
+    "matplotlib==3.10.8",
+    "seaborn==0.13.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.0.3",
+    "jupyterlab==4.5.6",
+    "ipykernel==7.2.0",
+    "ruff==0.13.3",
+    "black==25.9.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+
+# ── pytest ────────────────────────────────────────────────────────────────
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --strict-markers"
+filterwarnings = [
+    # Pandas 3.0 / numpy 2.x are noisy with deprecation warnings from
+    # transitive dependencies (statsmodels, yfinance). Demote everything
+    # except real test failures.
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning",
+    "ignore::FutureWarning",
+]
+
+
+# ── Ruff (linter; runs in CI) ─────────────────────────────────────────────
+[tool.ruff]
+line-length = 88
+target-version = "py314"
+extend-exclude = [".venv", "data", "paper", "docs", "archive"]
+
+[tool.ruff.lint]
+# Conservative ruleset: pyflakes (real bugs) + pycodestyle errors. The
+# isort and stylistic-suggestion rules are deliberately not enabled
+# so that CI does not flag pre-existing notebook formatting.
+select = ["E", "F"]
+ignore = [
+    "E501",   # line too long — strings and docstrings frequently exceed
+]
+
+
+# ── Black (formatter; opt-in only, NOT run in CI) ─────────────────────────
+# To preview changes:           black --check --diff .
+# To apply (creates a diff):    black .
+[tool.black]
+line-length = 88
+target-version = ["py314"]
+extend-exclude = '''
+/(
+  \.venv | data | paper | docs | archive | notebooks
+)/
+'''

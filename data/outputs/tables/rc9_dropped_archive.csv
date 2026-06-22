@@ -1,0 +1,2 @@
+rc,description,alpha_bps,t_stat,n_months,verdict
+RC9,alt QIO = n_qix_holders (count),622.1020218240487,1.4597573759106637,47,DROPPED — n_qix_holders is a raw count not normalised by total institutional holders; conflates ownership structure with firm size and analyst coverage
