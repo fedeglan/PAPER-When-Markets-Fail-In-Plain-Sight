@@ -2,10 +2,7 @@
 
 **Analyst Consensus, Institutional Constraints, and Predictable Mispricings in the S&P 500**
 
-Federico M. Glancszpigel · Universidad de San Andrés · May 2026
-
-[`paper/when_markets_fail_ssrn_draft.pdf`](paper/when_markets_fail_ssrn_draft.pdf)
- · SSRN: <<TODO: SSRN ID once posted>>
+Glancszpigel, Federico M., When Markets Fail in Plain Sight: Analyst Consensus, Institutional Constraints, and Predictable Mispricings in the S&P 500 (May 29, 2026). Available at SSRN: https://ssrn.com/abstract=6977158 or http://dx.doi.org/10.2139/ssrn.6977158
 
 ---
 
