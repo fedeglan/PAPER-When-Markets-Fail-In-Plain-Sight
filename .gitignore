@@ -49,6 +49,8 @@ htmlcov/
 
 # LaTeX build artefacts
 paper/*.aux
+paper/*.fls
+paper/*.fdb_latexmk
 paper/*.log
 paper/*.out
 paper/*.bbl

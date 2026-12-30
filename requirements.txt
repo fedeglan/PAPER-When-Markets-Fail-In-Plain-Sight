@@ -1,9 +1,7 @@
 # Direct runtime dependencies for the analysis pipeline.
-# Pinned to the environment that produced the paper results
-# (Python 3.14.2, captured 2026-04-22).
-#
-# For a byte-exact reproduction of the full environment (including
-# transitive deps), use requirements-lock.txt instead.
+# Pinned versions captured 2026-04-22 on Python 3.14.2. The results in the
+# current version were computed with Python 3.9.18, pandas 2.2.3,
+# numpy 1.26.4 and statsmodels 0.14.0 and have not been re-run under these pins.
 
 pandas==3.0.2
 numpy==2.4.4

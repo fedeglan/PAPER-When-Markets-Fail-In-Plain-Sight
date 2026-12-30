@@ -1,6 +1,9 @@
 """Step 5: FF5+MOM alpha of the Q5_HIGH - Q5_LOW spread at 3/6/12/24m horizons.
 
 Output: data/outputs/tables/table2_alpha_by_horizon.csv
+
+Cumulative-window control with ownership from 30 June. The paper's
+tables come from notebooks 10-13, which use ownership from 15 August.
 """
 from __future__ import annotations
 

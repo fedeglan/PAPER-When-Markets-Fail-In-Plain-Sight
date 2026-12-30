@@ -3,6 +3,9 @@
 Produces:
   data/outputs/tables/table1_four_quadrants.csv
   data/outputs/tables/table2_alpha.csv
+
+12-month cumulative-window alpha with ownership from 30 June. The paper's
+tables come from notebooks 10-13, which use ownership from 15 August.
 """
 from __future__ import annotations
 

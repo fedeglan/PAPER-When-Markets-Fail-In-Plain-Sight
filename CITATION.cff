@@ -26,8 +26,8 @@ authors:
 version: "1.0.0"
 date-released: "2026-05-01"   # <<TODO: confirm the actual release date
 
-repository-code: "<<TODO: GitHub URL once published>>"
-url: "<<TODO: SSRN abstract page URL once posted>>"
+repository-code: "https://github.com/fedeglan/PAPER-When-Markets-Fail-In-Plain-Sight"
+url: "https://ssrn.com/abstract=6977158"
 
 license: MIT
 keywords:
@@ -55,5 +55,5 @@ preferred-citation:
   # volume: <<TODO>>
   # issue: <<TODO>>
   # pages: <<TODO>>
-  # doi: <<TODO: DOI if assigned>>
-  # url: <<TODO: SSRN URL>>
+  doi: 10.2139/ssrn.6977158
+  url: "https://ssrn.com/abstract=6977158"

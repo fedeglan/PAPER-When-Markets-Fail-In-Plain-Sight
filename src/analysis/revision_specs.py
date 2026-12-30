@@ -184,9 +184,9 @@ def both(data: Data, ll, horizon: int, long_only=False, nw_lags=6):
         yield {
             "method": method,
             "horizon": horizon,
-            "alpha_bps": round(r["alpha_bps"], 1),
-            "t_stat": round(r["t_stat"], 2),
-            "raw_bps": round(r.get("raw_bps", np.nan), 1),
-            "r2": round(r.get("r2", np.nan), 3),
+            "alpha_bps": round(r["alpha_bps"], 4),
+            "t_stat": round(r["t_stat"], 4),
+            "raw_bps": round(r.get("raw_bps", np.nan), 4),
+            "r2": round(r.get("r2", np.nan), 5),
             "n": r["n"],
         }

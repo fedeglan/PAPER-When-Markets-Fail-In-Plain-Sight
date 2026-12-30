@@ -5,6 +5,9 @@ FF5+MOM with HAC NW(6). An RC is flagged 'ROBUST' when the alpha has the
 same sign, is within 50% of baseline magnitude, and |t| >= 1.5.
 
 Output: data/outputs/tables/table4_robustness.csv
+
+Cumulative-window control with ownership from 30 June. The paper's
+Table 4 comes from notebooks 10-13 (calendar time, 15 August).
 """
 from __future__ import annotations
 

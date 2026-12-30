@@ -73,7 +73,7 @@ to each `(ticker, date)` row of the price-target panel.
 | Field | Value |
 |---|---|
 | **Source** | `yfinance==1.2.2` Python library |
-| **Tickers** | The ~600 unique tickers ever in the S&P 500 between 2010-01-01 and 2024-12-31 (derived from §1.2). |
+| **Tickers** | The 813 tickers retrieved, covering the S&P 500 between 2010-01-01 and 2024-12-31 (derived from §1.2). |
 | **Date range** | 2010-01-01 to 2025-06-30 (the extra 6 months supports the 24-month forward-return horizon). |
 | **Frequency** | Daily, adjusted close. |
 | **Vintage** | Captured during the first run of `notebooks/03_forward_returns.py`. Cached to `data/processed/price_history.parquet` (~14 MB) for re-runs. |
@@ -120,7 +120,7 @@ Datastream access can reconstruct them as follows.
 **Replication recipe (LSEG Workspace):**
 
 1. Universe: all firms ever in the S&P 500 between 2010-01-01 and
-   2024-12-31 (~600 tickers; obtain RICs via Datastream's static
+   2024-12-31 (813 tickers; obtain RICs via Datastream's static
    constituent history or via §1.2 + a manual RIC-to-ticker map).
 2. Pull the I/B/E/S consensus table for each RIC at each calendar
    quarter-end:
@@ -180,12 +180,11 @@ classification. The mapping used in this paper is:
 
 The exact classification rule is implemented in the (gap G-1) script
 that produces `data/processed/ownership_panel_lseg_final.parquet`.
-A v1.1 release will publish a reference implementation as
-`notebooks/00_qio_panel_build.py`.
+That script was not retained.
 
 **Replication recipe (LSEG Workspace):**
 
-1. Universe: same ~600 tickers as §2.1.
+1. Universe: same 813 tickers as §2.1.
 2. For each year `Y` in 2010–2024, pull the Ownership snapshot as of
    `Y-06-30` for each ticker. Required fields: investor full name,
    shares held, investor type description, **investor turnover code**,
@@ -202,8 +201,10 @@ A v1.1 release will publish a reference implementation as
 - Renames `quasi_indexer_ownership` → `qio`, `dedicated_ownership` →
   `dio`, `transient_ownership` → `tio`, `n_filers` → `n_qix_holders`.
 - Point-in-time merges each `(ticker, signal_date)` to the most recent
-  prior June-30 QIO snapshot using `pd.merge_asof(direction='backward')`
-  to enforce no look-ahead.
+  prior June-30 QIO snapshot using `pd.merge_asof(direction='backward')`.
+  The paper does not use this merge: June 30 holdings are public only up
+  to 45 days later, so `src/analysis/revision_specs.py` applies each
+  reading from August 15.
 
 ---
 
@@ -239,5 +240,5 @@ results may need to know what they are.
 | `data/outputs/{tables,figures}/` | **Yes** — these are paper artefacts, tracked in git. |
 
 For academic peer-review purposes, the author can share processed
-parquets (especially `analysis_panel.parquet`) directly via email; see
-[README.md §Contact](README.md).
+parquets (especially `analysis_panel.parquet`) directly via email, within
+LSEG terms.

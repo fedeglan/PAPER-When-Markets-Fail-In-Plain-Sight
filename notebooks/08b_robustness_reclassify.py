@@ -13,15 +13,12 @@ import pandas as pd
 import config
 
 
-BASELINE_BPS = 489.79  # from Step 4
-
-
-def verdict(a: float) -> str:
+def verdict(a: float, baseline: float) -> str:
     if np.isnan(a):
         return "UNDEFINED"
-    if np.sign(a) != np.sign(BASELINE_BPS):
+    if np.sign(a) != np.sign(baseline):
         return "OPPOSITE"
-    ratio = abs(a) / abs(BASELINE_BPS)
+    ratio = abs(a) / abs(baseline)
     if ratio < 0.5:
         return "WEAKER"
     if ratio > 2.0:
@@ -32,10 +29,10 @@ def verdict(a: float) -> str:
 def main() -> None:
     path = config.OUTPUT_DIR / "tables" / "table4_robustness.csv"
     df = pd.read_csv(path)
-    df["verdict"] = df["alpha_bps"].apply(verdict)
-    # Preserve the placebo note
-    placebo_mask = df["rc"] == "RC8"
-    df.loc[placebo_mask, "verdict"] = "PLACEBO (baseline in 92th pctile)"
+    # RC6 repeats the 12-month baseline. RC8 (placebo) keeps its own note.
+    baseline = float(df.loc[df["rc"] == "RC6", "alpha_bps"].iloc[0])
+    keep = df["rc"] == "RC8"
+    df.loc[~keep, "verdict"] = df.loc[~keep, "alpha_bps"].apply(verdict, args=(baseline,))
     df.to_csv(path, index=False)
     print(df.to_string(index=False))
 
