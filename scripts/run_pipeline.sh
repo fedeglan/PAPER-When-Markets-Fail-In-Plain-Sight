@@ -41,6 +41,7 @@ export PYTHONPATH=.
 run notebooks/10_revision_alphas.py
 run notebooks/11_revision_checks.py
 run notebooks/12_revision_placebo.py
+run notebooks/13_paper_tables.py
 
 echo
 echo "==========================================================="

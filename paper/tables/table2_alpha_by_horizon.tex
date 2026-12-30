@@ -1,21 +1,22 @@
 \begin{table}[htbp]
 \centering
-\caption{Factor-adjusted alpha of the interaction spread by holding horizon\label{tab:alphabyhorizon}}
+\caption{Alpha of the interaction spread by holding period\label{tab:alphabyhorizon}}
 \begin{threeparttable}
-\begin{tabular}{lcccc}
+\small
+\begin{tabular}{lrrrrrrr}
 \toprule
-Horizon & $\alpha$ (bps/yr) & $t$-stat & $R^2$ & $n$ months \\
+ & \multicolumn{4}{c}{Calendar-time (primary)} & \multicolumn{3}{c}{Cumulative window (control)} \\
+Holding & $\alpha$ & $t$ & $R^2$ & months & $\alpha$ & $t$ & obs. \\
 \midrule
-3 months  &  490     & 1.41      & 0.156 & 47 \\
-6 months  &  949\sym{***} & 3.40\sym{***} & 0.153 & 47 \\
-12 months &  490     & 1.36      & 0.096 & 47 \\
-24 months &   55     & 0.24      & 0.213 & 44 \\
+3 months & 411 & 1.06 & 0.128 & 141 & 510 & 1.00 & 47 \\
+6 months & 847 & 2.47 & 0.125 & 159 & 1{,}114 & 4.95 & 47 \\
+12 months & 364 & 1.20 & 0.294 & 168 & 310 & 0.80 & 47 \\
+24 months & 59 & 0.31 & 0.364 & 170 & $-617$ & $-2.34$ & 43 \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}
 \small
-\item \textit{Notes:} Factor-adjusted alpha of the spread between the top upside quintile held at High-QIO and the top upside quintile held at Low-QIO. Regression on Fama--French five factors plus momentum; Newey--West standard errors with 6 lags. Significance: *** $p < 0.01$, ** $p < 0.05$, * $p < 0.10$. The 6-month headline is the horizon predicted by the mechanism in \S\ref{sec:horizon}.
-\item NW(6) standard errors imply $p < 0.001$ for the 6-month headline. A 500-iteration placebo shuffle (QIO randomly reassigned within year) places the actual 6-month spread in the 96.8th percentile of the null distribution (one-sided $p = 0.032$). Both are significant at the 5\% level; we report the non-parametric $p$-value as the more conservative guide to inference. Sensitivity to NW(0)--NW(18) is reported in Appendix Table~\ref{tab:nwsens}.
+\item \textit{Notes:} Q5 High-QIO minus Q5 Low-QIO. $\alpha$ in basis points per year, Fama--French five factors plus momentum, Newey--West with 6 lags. Calendar-time: monthly return of overlapping cohorts on same-month factors. Control: cumulative return of each signal month on factors compounded over the same window. The 6-month horizon is the primary one; it was not pre-registered.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}

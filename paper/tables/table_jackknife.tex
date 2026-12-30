@@ -1,21 +1,23 @@
 \begin{table}[htbp]
 \centering
-\caption{Leave-one-year-out jackknife of the 6-month interaction spread\label{tab:jackknife}}
+\caption{Dropping signal years\label{tab:jackknife}}
 \begin{threeparttable}
-\begin{tabular}{lrrc}
+\small
+\begin{tabular}{lrrrr}
 \toprule
-Sample & $\alpha$ (bps/yr) & $t$-stat & $n$ months \\
+ & \multicolumn{2}{c}{6 months} & \multicolumn{2}{c}{12 months} \\
+Sample & $\alpha$ & $t$ & $\alpha$ & $t$ \\
 \midrule
-Full sample (baseline)  &   949\sym{***} & 3.40\sym{***} & 47 \\
-Drop 2020               & 1{,}081\sym{***} & 3.41\sym{***} & 43 \\
-Drop 2022               &   693\sym{***} & 2.83\sym{***}  & 43 \\
-Drop 2020 and 2022      &   709\sym{**}  & 2.54\sym{**}   & 39 \\
-Drop 2023               &   918\sym{***} & 3.07\sym{***}  & 43 \\
+Full sample & 847 & 2.47 & 364 & 1.20 \\
+Drop 2020 & 954 & 2.80 & 334 & 1.12 \\
+Drop 2022 & 766 & 2.23 & 267 & 0.86 \\
+Drop 2020 and 2022 & 889 & 2.67 & 232 & 0.76 \\
+Drop 2023 & 828 & 2.30 & 385 & 1.18 \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}
 \small
-\item \textit{Notes:} The full-sample event distribution is concentrated in 2020 (COVID recovery) and 2022 (inflation/rate cycle). Dropping 2020 \emph{strengthens} the result, because the six-month returns following 2020-dated signals actually show the Q5 $\times$ High-QIO leg underperforming Q5 $\times$ Low-QIO. Dropping 2022 weakens the result but leaves it significant at 5\%. The result survives every single-year drop at $t \geq 2.54$.
+\item \textit{Notes:} Calendar-time alpha in basis points per year; Newey--West(6). A dropped year removes the signals formed in that year.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}

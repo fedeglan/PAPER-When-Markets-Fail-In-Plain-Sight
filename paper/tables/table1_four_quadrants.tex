@@ -1,23 +1,23 @@
 \begin{table}[htbp]
 \centering
-\caption{Average 12-month forward return by upside quintile and QIO tercile\label{tab:fourquadrants}}
+\caption{Average forward return by upside quintile and QIO tercile\label{tab:fourquadrants}}
 \begin{threeparttable}
-\begin{tabular}{lccc}
+\small
+\begin{tabular}{lcccccc}
 \toprule
- & \multicolumn{3}{c}{QIO Tercile} \\
-\cmidrule(lr){2-4}
-Upside Quintile & Low & Medium & High \\
+ & \multicolumn{3}{c}{6 months: QIO tercile} & \multicolumn{3}{c}{12 months: QIO tercile} \\
+Upside quintile & Low & Med. & High & Low & Med. & High \\
 \midrule
-Q1 (lowest)  & 14.09\% & 10.87\% & 11.69\% \\
-Q2           & 12.36\% & 13.64\% & 12.76\% \\
-Q3           & 14.94\% & 13.43\% & 16.65\% \\
-Q4           & 15.57\% & 15.41\% & 15.67\% \\
-Q5 (highest) & 11.46\% & 12.71\% & 14.50\% \\
+Q1 (lowest) & 6.0\% & 6.1\% & 5.4\% & 14.3\% & 10.9\% & 11.5\% \\
+Q2 & 6.6\% & 6.0\% & 5.8\% & 12.8\% & 13.5\% & 12.6\% \\
+Q3 & 7.2\% & 6.4\% & 7.9\% & 14.9\% & 13.6\% & 16.4\% \\
+Q4 & 7.6\% & 6.8\% & 6.9\% & 15.5\% & 15.2\% & 15.7\% \\
+Q5 (highest) & 4.0\% & 4.8\% & 8.1\% & 11.2\% & 13.3\% & 14.8\% \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}
 \small
-\item \textit{Notes:} Equal-weighted average 12-month forward returns, quarterly portfolio formation, 2010--2024. Within each signal date, firms are sorted into quintiles on \texttt{upside\_pct} (the expanding percentile rank of $(\text{target}/\text{price})-1$ within the firm's own history) and into terciles on QIO (quasi-indexer ownership fraction). The headline spread (Q5 High minus Q5 Low) is 304 bps raw; factor-adjusted alphas by horizon are reported in Table~\ref{tab:alphabyhorizon}. Sample: 21{,}846 ticker-quarters, 549 unique tickers.
+\item \textit{Notes:} Raw equal-weighted forward returns, not annualised and not factor-adjusted. Stocks are sorted at each signal date with at least 30 stocks; cells are averaged across those dates. Ownership is used from 15 August.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}

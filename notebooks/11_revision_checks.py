@@ -223,12 +223,15 @@ def panel_regression(d: Data) -> None:
                 groups = firm
                 Xd = sm.add_constant(M[:, 1:])
             m = sm.OLS(M[:, 0], Xd).fit(cov_type="cluster", cov_kwds={"groups": groups})
-            i = 2 if fe else 3
-            rows.append({"lag": lag, "spec": spec, "interaction": round(m.params[i], 4),
-                         "t": round(m.tvalues[i], 2), "n": int(m.nobs)})
+            names = x if fe else ["const"] + x
+            resid = M[:, 0] - M[:, 0].mean()
+            r2 = 1 - (m.resid ** 2).sum() / (resid ** 2).sum()
+            for name, b, t in zip(names, m.params, m.tvalues):
+                rows.append({"lag": lag, "spec": spec, "variable": name,
+                             "coef": b, "t": t, "n": int(m.nobs), "r2": r2})
     out = pd.DataFrame(rows)
     out.to_csv(OUT / "panel_regression.csv", index=False)
-    print(out.to_string(index=False))
+    print(out[out.variable == "inter"].round(3).to_string(index=False))
 
 
 def main() -> None:

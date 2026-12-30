@@ -1,27 +1,30 @@
 \begin{table}[htbp]
 \centering
-\caption{Robustness of the interaction alpha\label{tab:robustness}}
+\caption{Robustness of the interaction spread\label{tab:robustness}}
 \begin{threeparttable}
-\begin{tabular}{lp{5cm}rrl}
+\small
+\begin{tabular}{p{6.2cm}rrrr}
 \toprule
-Check & Description & $\alpha$ (bps/yr) & $t$-stat & Verdict \\
+ & \multicolumn{2}{c}{6 months} & \multicolumn{2}{c}{12 months} \\
+Specification & $\alpha$ & $t$ & $\alpha$ & $t$ \\
 \midrule
-RC1       & Raw upside (no percentile rank)           &   343 &  1.06  & Consistent (weaker) \\
-RC2       & QIO quintiles (Q5--Q1) instead of terciles &   445 &  1.31  & Consistent \\
-RC3       & pt\_std $\geq$ median [sub-sample]         &   907 &  2.53\sym{**}  & Sub-sample, underpowered \\
-RC4\_3m   & Horizon 3 months                           &   490 &  1.41  & Consistent \\
-RC4\_6m   & Horizon 6 months                           &   949\sym{***} &  3.40\sym{***} & Consistent (headline) \\
-RC4\_24m  & Horizon 24 months                          &    55 &  0.24  & Decayed \\
-RC6       & SMB confirmation run                       &   490 &  1.36  & Consistent \\
-RC7\_early& Sub-period 2010--2016                      &  $-319$ & $-0.59$ & Opposite sign \\
-RC7\_late & Sub-period 2017--2024                      &  1{,}090\sym{***} &  2.72\sym{***} & Stronger \\
-RC8       & Placebo QIO shuffle, $N{=}500$             &  $\approx 5$ & (non-param) & Passes ($p=0.032$ at 6m) \\
-RC10      & Net of 20 bps round-trip cost              &   470 &  1.36  & Consistent \\
+Primary specification & 847 & 2.47 & 364 & 1.20 \\
+RC1: raw upside, no percentile rank & 340 & 0.94 & 250 & 0.79 \\
+RC2: QIO quintiles instead of terciles & 1{,}167 & 2.41 & 631 & 1.62 \\
+RC3: price-target dispersion $\geq$ median & 899 & 1.10 & 839 & 1.71 \\
+RC5: ticker-initial sector proxy (invalid) & 303 & 0.81 & 279 & 0.94 \\
+RC9: raw quasi-indexer holder count & 380 & 1.16 & 806 & 2.09 \\
+RC7: signal years 2010--2016 & 1{,}094 & 2.09 & 446 & 1.05 \\
+RC7: signal years 2017--2024 & 935 & 2.20 & 554 & 1.41 \\
+Signals pooled by calendar quarter & 153 & 0.86 & 76 & 0.50 \\
+RC10: net of trading costs & 693 & -- & 282 & -- \\
+One row per ticker and date & 841 & 2.45 & 347 & 1.14 \\
+Ownership from 30 June (not tradable) & 792 & 2.34 & 325 & 1.08 \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}
 \small
-\item \textit{Notes:} Baseline is the 12-month interaction spread $(Q5 \times \text{High QIO}) - (Q5 \times \text{Low QIO})$, regressed on FF5+MOM with Newey--West(6) standard errors. Baseline $\alpha = 490$ bps/yr, $t=1.36$ at 12m. Each row replaces one design element. Significance: *** $p<0.01$, ** $p<0.05$, * $p<0.10$. RC5 (sector neutrality using GICS) is omitted: the original implementation used ticker first-letter as a sector proxy and has been withdrawn; a re-run with real GICS codes is available on request (see~\ref{app:rc5}). RC9 (alternative QIO as raw holder count) has been withdrawn: raw counts are not comparable across firms of different size; a normalised alternative requires additional data. RC8 reports the placebo mean; the headline of RC8 is the percentile of the baseline within the 500-iteration null distribution.
+\item \textit{Notes:} Calendar-time alpha in basis points per year; Newey--West(6). All checks that were run are shown, including two that are not informative: RC5 used the ticker's first letter as a sector, and RC9 ranks on holder counts, which scale with firm size. RC6 repeats the primary calculation and the placebo (RC8) is reported in the text. RC10 subtracts 20 bps per trade at the turnover of each leg.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
