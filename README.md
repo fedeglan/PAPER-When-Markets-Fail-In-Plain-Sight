@@ -24,13 +24,6 @@ stocks, and it disappears when signals are pooled by calendar quarter (1.5%,
 survivorship bias cannot be ruled out. The six-month horizon was not
 pre-registered.
 
-> **Note on this version (December 2026).** Earlier versions regressed forward
-> returns on factors dated in the signal month, which precedes the holding
-> period, so the reported alphas were not factor-adjusted. This version corrects
-> that error and several others, and the main results changed. Appendix C of the
-> paper lists the changes. Outputs of the earlier version are in
-> [`data/outputs/superseded/`](data/outputs/superseded/).
-
 **Keywords:** limits to arbitrage; analyst price targets; institutional
 ownership; benchmark constraints; quasi-indexers; market
 efficiency.
