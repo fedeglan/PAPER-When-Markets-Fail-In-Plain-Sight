@@ -21,6 +21,10 @@ MOM_PATH = Path("data/raw/french/mom.parquet")
 
 PANEL_PRESENT = PANEL_PATH.exists()
 FACTORS_PRESENT = FF5_PATH.exists() and MOM_PATH.exists()
+REVISION_PRESENT = all(
+    Path(f"data/processed/{name}.parquet").exists()
+    for name in ("signal_panel", "price_history", "ownership_panel_lseg_final")
+)
 
 
 @pytest.mark.skipif(not PANEL_PRESENT, reason=f"{PANEL_PATH} not found")
@@ -54,35 +58,20 @@ def test_analysis_panel_required_columns():
 
 
 @pytest.mark.skipif(
-    not (PANEL_PRESENT and FACTORS_PRESENT),
-    reason="analysis_panel.parquet or French factor parquets not found",
+    not (REVISION_PRESENT and FACTORS_PRESENT),
+    reason="signal, ownership, price or French factor parquets not found",
 )
-def test_headline_six_month_alpha():
-    """Reproduce the paper's headline 6-month alpha (≈ 949 bps, *t* > 3).
-
-    Tolerance ±15 bps allows for any small numerical drift between
-    library versions while still catching real regressions.
+@pytest.mark.parametrize(
+    "horizon,alpha,t_stat", [(6, 847, 2.47), (12, 364, 1.20)]
+)
+def test_headline_calendar_time_alpha(horizon, alpha, t_stat):
+    """Pin the revised headline: calendar-time alpha,
+    ownership available from 15 August. A regression check, not a target.
     """
-    from src.analysis.double_sort import (
-        HORIZON_MONTHS,
-        double_sort,
-        load_factors,
-        long_short_spread,
-        regress_alpha,
-    )
+    from src.analysis.revision_specs import Data, alpha_calendar, legs
 
-    panel = pd.read_parquet(PANEL_PATH)
-    factors = load_factors()
+    data = Data()
+    result = alpha_calendar(data, legs(data.panels["15aug"]), horizon)
 
-    ds = double_sort(panel, return_col="fwd_return_6m")
-    spread = long_short_spread(ds)
-    result = regress_alpha(
-        spread, factors, horizon_months=HORIZON_MONTHS["6m"]
-    )
-
-    assert result["alpha_bps"] == pytest.approx(949, abs=15), (
-        f"6m alpha drifted: expected ~949 bps, got {result['alpha_bps']:.1f}"
-    )
-    assert result["t_stat"] > 3.0, (
-        f"6m alpha t-statistic dropped below 3.0: got {result['t_stat']:.2f}"
-    )
+    assert result["alpha_bps"] == pytest.approx(alpha, abs=15)
+    assert result["t_stat"] == pytest.approx(t_stat, abs=0.05)

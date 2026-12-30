@@ -12,6 +12,7 @@ import pytest
 from src.analysis.double_sort import (
     HORIZON_MONTHS,
     double_sort,
+    hac_alpha,
     long_short_spread,
     regress_alpha,
 )
@@ -132,7 +133,8 @@ def test_regress_alpha_recovers_known_intercept():
     c = 0.005  # 50 bps/month if horizon=12
     spread = pd.Series(c + rng.normal(0, 0.001, n), index=dates)
 
-    result = regress_alpha(spread, factors, horizon_months=12)
+    result = hac_alpha(spread, factors)
+    result["alpha_bps"] /= 12  # per month
     expected_bps = c * 10000  # 50
     # Tolerance ±20 bps for the small noise (σ=10 bps/mo, n=60 → SE≈1.3)
     assert result["alpha_bps"] == pytest.approx(expected_bps, abs=20)
@@ -158,19 +160,19 @@ def test_regress_alpha_horizon_annualization():
     )
     spread = pd.Series(0.005 + rng.normal(0, 0.001, n), index=dates)
 
-    r12 = regress_alpha(spread, factors, horizon_months=12)
-    r6 = regress_alpha(spread, factors, horizon_months=6)
+    r12 = hac_alpha(spread, factors, annualization=1.0)
+    r6 = hac_alpha(spread, factors, annualization=2.0)
     # The intercept estimate is identical; annualization doubles
     assert r6["alpha_bps"] == pytest.approx(r12["alpha_bps"] * 2, rel=1e-9)
 
 
 def test_regress_alpha_too_few_obs_returns_nan():
     factors = pd.DataFrame(
-        {c: [0.0] * 5 for c in ["Mkt-RF", "SMB", "HML", "RMW", "CMA", "MOM"]},
+        {c: [0.0] * 5 for c in ["Mkt-RF", "SMB", "HML", "RMW", "CMA", "MOM", "RF"]},
         index=pd.date_range("2020-01-31", periods=5, freq="ME"),
     )
     spread = pd.Series([0.01] * 5, index=factors.index)
-    result = regress_alpha(spread, factors)
+    result = hac_alpha(spread, factors)
     assert np.isnan(result["alpha_bps"])
     assert np.isnan(result["t_stat"])
     assert result["n"] == 5

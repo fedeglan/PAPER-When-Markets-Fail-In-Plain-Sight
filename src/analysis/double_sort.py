@@ -7,18 +7,20 @@ equal-weighted forward return in each cell. The long–short spread
 used in the paper is the (Q5, HIGH-QIO) − (Q5, LOW-QIO) cell return
 per signal date.
 
-Alpha is estimated by regressing the spread series on the
-Fama–French 5-factor + Momentum benchmark with HAC (Newey–West)
-standard errors. Spread values are cumulative returns over the
-horizon (3, 6, 12, or 24 months); the intercept is annualized to
-basis points consistently across horizons by multiplying by
-``12 / horizon_months``.
+Factor adjustment must use factor returns from the months in which the
+position is held, never from the signal month. The paper's main
+estimator is calendar-time portfolios
+(:mod:`src.analysis.calendar_time`). :func:`regress_alpha` is the
+control: it regresses the cumulative spread on the FF5 + Momentum
+factors compounded over the same holding window.
 
 Public API
 ----------
 - :func:`double_sort`
 - :func:`load_factors`
 - :func:`regress_alpha`
+- :func:`cumulative_factors`
+- :func:`hac_alpha`
 - :func:`long_short_spread`
 - :data:`HORIZON_MONTHS`
 """
@@ -26,10 +28,13 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 
+import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 
 import config
+
+FACTOR_COLS = ("Mkt-RF", "SMB", "HML", "RMW", "CMA", "MOM")
 
 
 def double_sort(
@@ -139,52 +144,41 @@ HORIZON_MONTHS: dict[str, int] = {"3m": 3, "6m": 6, "12m": 12, "24m": 24}
 the regression intercept consistently across horizons."""
 
 
-def regress_alpha(
-    spread: pd.Series,
-    factors: pd.DataFrame,
-    factor_cols: Iterable[str] = ("Mkt-RF", "SMB", "HML", "RMW", "CMA", "MOM"),
-    nw_lags: int = 6,
-    horizon_months: int = 12,
-) -> dict:
-    """Regress a spread series on FF5+MOM with Newey–West HAC errors.
+def cumulative_factors(factors: pd.DataFrame, horizon_months: int) -> pd.DataFrame:
+    """Compound each factor over months ``t+1 .. t+horizon``, indexed by ``t``.
 
-    The intercept is multiplied by ``12 / horizon_months * 10000`` so
-    that the returned ``alpha_bps`` is annualized basis points
-    regardless of horizon. Series with fewer than 10 overlapping
-    monthly observations after the inner-join return all-NaN results.
-
-    Parameters
-    ----------
-    spread : pd.Series
-        Long–short spread series. Values are cumulative returns over
-        ``horizon_months``. Index is coerced to month-end and
-        duplicate-date entries are averaged.
-    factors : pd.DataFrame
-        Output of :func:`load_factors` (or any DataFrame with the
-        columns named in ``factor_cols`` indexed by month-end).
-    factor_cols : iterable of str, default FF5+MOM
-        Factor columns to include as regressors.
-    nw_lags : int, default 6
-        Newey–West lag truncation parameter (passed as
-        ``cov_kwds={"maxlags": nw_lags}``).
-    horizon_months : int, default 12
-        Forward-return horizon in months. Drives the annualization
-        of the intercept.
-
-    Returns
-    -------
-    dict
-        Keys: ``alpha_bps`` (annualized intercept, bps), ``t_stat``
-        (Newey–West *t*-statistic on the intercept), ``n`` (number of
-        monthly observations), ``loadings`` (dict of factor → β),
-        ``r2`` (R²). On insufficient data, ``alpha_bps`` and
-        ``t_stat`` are ``NaN`` and ``loadings`` is empty.
+    ``Mkt-RF`` is the compounded market return minus the compounded
+    risk-free rate; the other factors are long-short returns and are
+    compounded directly. Months without a full forward window are NaN.
     """
-    annualization = 12.0 / horizon_months
-    s = spread.copy()
-    s.index = pd.to_datetime(s.index).to_period("M").to_timestamp("M")
-    s = s.groupby(level=0).mean()
-    df = s.to_frame("spread").join(factors, how="inner").dropna()
+
+    def compound(x: pd.DataFrame | pd.Series):
+        trailing = (1.0 + x).rolling(horizon_months).apply(np.prod, raw=True) - 1.0
+        return trailing.shift(-horizon_months)
+
+    others = [c for c in factors.columns if c not in ("Mkt-RF", "RF")]
+    out = compound(factors[others])
+    out["Mkt-RF"] = compound(factors["Mkt-RF"] + factors["RF"]) - compound(
+        factors["RF"]
+    )
+    return out
+
+
+def hac_alpha(
+    y: pd.Series,
+    factors: pd.DataFrame,
+    factor_cols: Iterable[str] = FACTOR_COLS,
+    nw_lags: int = 6,
+    annualization: float = 12.0,
+) -> dict:
+    """OLS of ``y`` on ``factors`` (same index) with Newey–West errors.
+
+    Returns ``alpha_bps`` (intercept × ``annualization`` × 10,000),
+    ``t_stat``, ``n``, ``loadings`` and ``r2``. With fewer than 10
+    overlapping observations, ``alpha_bps`` and ``t_stat`` are NaN.
+    """
+    cols = list(factor_cols)
+    df = y.rename("y").to_frame().join(factors[cols], how="inner").dropna()
     if len(df) < 10:
         return {
             "alpha_bps": float("nan"),
@@ -192,17 +186,56 @@ def regress_alpha(
             "n": int(len(df)),
             "loadings": {},
         }
-    X = sm.add_constant(df[list(factor_cols)])
-    model = sm.OLS(df["spread"], X).fit(
-        cov_type="HAC", cov_kwds={"maxlags": nw_lags}
-    )
+    X = sm.add_constant(df[cols])
+    model = sm.OLS(df["y"], X).fit(cov_type="HAC", cov_kwds={"maxlags": nw_lags})
     return {
         "alpha_bps": float(model.params["const"] * annualization * 10000),
         "t_stat": float(model.tvalues["const"]),
         "n": int(len(df)),
-        "loadings": {c: float(model.params[c]) for c in factor_cols},
+        "loadings": {c: float(model.params[c]) for c in cols},
         "r2": float(model.rsquared),
     }
+
+
+def regress_alpha(
+    spread: pd.Series,
+    factors: pd.DataFrame,
+    factor_cols: Iterable[str] = FACTOR_COLS,
+    nw_lags: int = 6,
+    horizon_months: int = 12,
+) -> dict:
+    """Alpha of a cumulative forward spread against same-window factors.
+
+    Parameters
+    ----------
+    spread : pd.Series
+        Long–short spread indexed by *signal* date. Each value is the
+        return over the ``horizon_months`` months after the signal
+        month. Dates within a month are averaged.
+    factors : pd.DataFrame
+        Monthly factors as returned by :func:`load_factors`. They are
+        compounded over months ``t+1 .. t+horizon_months``.
+    factor_cols, nw_lags
+        Passed to :func:`hac_alpha`.
+    horizon_months : int, default 12
+        Holding period. Drives both the factor window and the
+        annualization (``12 / horizon_months``).
+
+    Returns
+    -------
+    dict
+        See :func:`hac_alpha`.
+    """
+    s = spread.copy()
+    s.index = pd.to_datetime(s.index).to_period("M").to_timestamp("M")
+    s = s.groupby(level=0).mean()
+    return hac_alpha(
+        s,
+        cumulative_factors(factors, horizon_months),
+        factor_cols,
+        nw_lags,
+        annualization=12.0 / horizon_months,
+    )
 
 
 def long_short_spread(

@@ -36,6 +36,11 @@ run notebooks/07_event_study.py
 run notebooks/08_robustness.py
 run notebooks/08b_robustness_reclassify.py
 run notebooks/09_master_summary.py
+# Revision: corrected alphas, data checks, 500-draw placebo
+export PYTHONPATH=.
+run notebooks/10_revision_alphas.py
+run notebooks/11_revision_checks.py
+run notebooks/12_revision_placebo.py
 
 echo
 echo "==========================================================="

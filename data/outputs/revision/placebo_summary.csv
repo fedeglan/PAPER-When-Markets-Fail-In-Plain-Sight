@@ -1,0 +1,9 @@
+lag,method,horizon,observed_bps,n_perm,placebo_mean,placebo_sd,placebo_p95,p_one_sided
+15aug,calendar,6,846.6,500,-66.1,483.4,756.7,0.03
+15aug,calendar,12,364.1,500,-34.0,343.2,542.6,0.13
+15aug,cumulative,6,1113.8,500,-74.6,618.9,968.8,0.024
+15aug,cumulative,12,309.9,500,-80.0,622.6,965.5,0.278
+30jun,calendar,6,792.2,500,3.8,477.1,807.6,0.06
+30jun,calendar,12,325.3,500,3.6,362.4,587.3,0.182
+30jun,cumulative,6,1078.7,500,-21.1,616.3,984.4,0.038
+30jun,cumulative,12,249.7,500,3.2,661.4,1145.2,0.334

@@ -1,0 +1,9 @@
+lag,spec,interaction,t,n
+15aug,1_pooled,0.0077,4.43,17530
+15aug,2_controls,0.0076,4.2,17530
+15aug,3_time_fe,0.0023,1.03,17530
+15aug,4_firm_time_fe,0.0023,1.01,17530
+30jun,1_pooled,0.0073,4.17,17530
+30jun,2_controls,0.0072,3.96,17530
+30jun,3_time_fe,0.0021,0.97,17530
+30jun,4_firm_time_fe,0.002,0.91,17530
